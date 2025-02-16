@@ -1,8 +1,6 @@
 package model;
 
-import java.util.HashSet;
 import java.util.Random;
-import java.util.Set;
 
 public class Soldier {
     private int power;
@@ -16,12 +14,8 @@ public class Soldier {
         
     }
 
-    public void setPosition(Set<String> occupiedPositions) {
-        
-    }
-
     public int getPower() {
-        return 0;
+        return -1;
     }
 
     public int getX() {
