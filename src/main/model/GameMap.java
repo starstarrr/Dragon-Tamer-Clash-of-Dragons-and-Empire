@@ -20,19 +20,22 @@ public class GameMap {
      * Effects: Initializes the game entities and ensures no overlapping positions.
      */
     public GameMap() {
-        
+        this.dragons = Arrays.asList(Dragon.generateDragons());
+        this.soldiers = Soldier.generateSoldiers();
+        this.empire = new Empire();
+        this.tamer = new DragonTamer(dragons);
     }
 
     public DragonTamer getTamer() {
-        return null;
+        return tamer;
     }
 
     public Soldier[] getSoldiers() {
-        return null;
+        return soldiers;
     }
 
     public Empire getEmpire() {
-        return null;
+        return empire;
     }
 
     /**
@@ -42,7 +45,9 @@ public class GameMap {
      * Effects: Returns true if tamer's power is greater than the empire's.
      */
     public boolean checkWinCondition() {
-        return false;
+        return tamer.getPosX() == empire.getPosX() &&
+               tamer.getPosY() == empire.getPosY() &&
+               tamer.getTotalPower() > empire.getBattlePower();
     }
 
     /**
@@ -52,6 +57,13 @@ public class GameMap {
      * Effects: Returns true if any soldier at the same position has more power than the tamer.
      */
     public boolean checkLoseCondition() {
+        for (Soldier soldier : soldiers) {
+            if (soldier.getPosX() == tamer.getPosX() && soldier.getPosY() == tamer.getPosY()) {
+                if (tamer.getTotalPower() < soldier.getPower()) {
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
@@ -62,6 +74,9 @@ public class GameMap {
      * Effects: Adds a soldier to the existing soldiers array.
      */
     public void addSoldier(Soldier soldier) {
-        
+        Soldier[] newSoldiers = new Soldier[soldiers.length + 1];
+        System.arraycopy(soldiers, 0, newSoldiers, 0, soldiers.length);
+        newSoldiers[soldiers.length] = soldier;
+        soldiers = newSoldiers;
     }
 }
