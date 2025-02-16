@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import model.Dragon;
 import model.DragonTamer;
+import model.Soldier;
 
 public class DragonTamerTest {
 
@@ -46,7 +47,7 @@ public class DragonTamerTest {
 
     @Test
     public void testSummonDragon() {
-        Dragon dragon = new Dragon("Fire", 10);
+        Dragon dragon = new Dragon("Fire", 10); 
         tamer.summonDragon(dragon);
         assertEquals(1, tamer.getCollectedDragons().size());
     }
