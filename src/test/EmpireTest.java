@@ -1,5 +1,4 @@
 
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,33 +11,39 @@ public class EmpireTest {
 
     @BeforeEach
     public void setUp() {
-        empire = new Empire(); 
+        empire = new Empire();
     }
 
     @Test
     public void testBattlePowerWithinRange() {
         int power = empire.getBattlePower();
-        assertTrue(power >= 50 && power <= 100); 
+        assertTrue(power >= 50 && power <= 100);
     }
 
     @Test
     public void testIsDefeatedWhenTotalDragonPowerIsHigher() {
         int empirePower = empire.getBattlePower();
-        int totalDragonPower = empirePower + 10; 
-        assertTrue(empire.isDefeated(totalDragonPower)); 
+        int totalDragonPower = empirePower + 10;
+        assertTrue(empire.isDefeated(totalDragonPower));
     }
 
     @Test
     public void testIsNotDefeatedWhenTotalDragonPowerIsEqual() {
         int empirePower = empire.getBattlePower();
-        int totalDragonPower = empirePower; 
-        assertFalse(empire.isDefeated(totalDragonPower)); 
+        int totalDragonPower = empirePower;
+        assertFalse(empire.isDefeated(totalDragonPower));
     }
 
     @Test
     public void testIsNotDefeatedWhenTotalDragonPowerIsLower() {
         int empirePower = empire.getBattlePower();
-        int totalDragonPower = empirePower - 10; 
-        assertFalse(empire.isDefeated(totalDragonPower)); 
+        int totalDragonPower = empirePower - 10;
+        assertFalse(empire.isDefeated(totalDragonPower));
+    }
+
+    @Test
+    public void testEmpirePositionIsFixed() {
+        assertEquals(9, empire.getPosX());
+        assertEquals(9, empire.getPosY());
     }
 }
