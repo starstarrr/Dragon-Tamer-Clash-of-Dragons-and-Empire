@@ -20,7 +20,12 @@ public class DragonTamer {
     // Modifies: this.x, this.y
     // Effects: Updates the position if within screen boundaries
     public void move(int dx, int dy) {
-        
+        int newX = this.x + dx;
+        int newY = this.y + dy;
+        if (newX >= 0 && newX < BOUNDARY_X && newY >= 0 && newY < BOUNDARY_Y) {
+            this.x = newX;
+            this.y = newY;
+        }
     }
 
     public int getX() {
@@ -36,7 +41,7 @@ public class DragonTamer {
     // Modifies: this.collectedDragons
     // Effects: Adds the given dragon to the collection
     public void summonDragon(Dragon dragon) {
-        
+        collectedDragons.add(dragon);
     }
 
     // Computes the total battle power of collected dragons using a simple loop
@@ -44,7 +49,11 @@ public class DragonTamer {
     // Modifies: nothing
     // Effects: Returns the sum of all collected dragons' power
     public int getTotalPower() {
-        return 0;
+        int totalPower = 0;
+        for (Dragon dragon : collectedDragons) {
+            totalPower += dragon.getPower();
+        }
+        return totalPower;
     }
 
     // Gets the list of collected dragons
@@ -52,6 +61,6 @@ public class DragonTamer {
     // Modifies: nothing
     // Effects: Returns the list of dragons with details
     public List<Dragon> getCollectedDragons() {
-        return null;
+        return collectedDragons;
     }
 }
