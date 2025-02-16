@@ -18,7 +18,7 @@ public class Empire {
      * Effects: Initializes the empire with a randomly assigned battle power between MIN_POWER and MAX_POWER.
      */
     public Empire() {
-        
+        this.battlePower = MIN_POWER + new Random().nextInt(MAX_POWER - MIN_POWER + 1);
     }
 
     /**
@@ -28,7 +28,7 @@ public class Empire {
      * Effects: Returns the current battle power of the empire.
      */
     public int getBattlePower() {
-        return -1;
+        return battlePower;
     }
 
     /**
@@ -38,6 +38,6 @@ public class Empire {
      * Effects: Returns true if the total power of the dragons is greater than the empire’s power, otherwise false.
      */
     public boolean isDefeated(int totalDragonPower) {
-        return false;
+        return totalDragonPower > this.battlePower;
     }
 }
