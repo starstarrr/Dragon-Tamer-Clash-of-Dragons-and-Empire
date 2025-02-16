@@ -11,15 +11,19 @@ public class Dragon {
     private static final int BOUNDARY_Y = 10;
 
     public Dragon(String type, int power) {
-        
+        this.type = type;
+        this.power = power;
+        this.x = new Random().nextInt(BOUNDARY_X);
+        this.y = new Random().nextInt(BOUNDARY_Y);
+        this.summoned = false;
     }
     
     public String getType() {
-        return null;
+        return type;
     }
     
     public int getPower() {
-        return 0;
+        return power;
     }
     
     public int getX() {
@@ -32,11 +36,11 @@ public class Dragon {
 
     
     public boolean isSummoned() {
-        return false;
+        return summoned;
     }
     
     public void summon() {
-        
+        this.summoned = true;
     }
     
 }
