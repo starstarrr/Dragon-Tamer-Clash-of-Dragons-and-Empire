@@ -4,14 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DragonTamer {
-    private int x, y;
+    private int posX;
+    private int posY;
     private List<Dragon> collectedDragons;
     private static final int BOUNDARY_X = 10;
     private static final int BOUNDARY_Y = 10;
 
     public DragonTamer() {
-        this.x = 0;
-        this.y = 0;
+        this.posX = 0;
+        this.posY = 0;
         this.collectedDragons = new ArrayList<>();
     }
 
@@ -20,20 +21,20 @@ public class DragonTamer {
     // Modifies: this.x, this.y
     // Effects: Updates the position if within screen boundaries
     public void move(int dx, int dy) {
-        int newX = this.x + dx;
-        int newY = this.y + dy;
+        int newX = this.posX + dx;
+        int newY = this.posY + dy;
         if (newX >= 0 && newX < BOUNDARY_X && newY >= 0 && newY < BOUNDARY_Y) {
-            this.x = newX;
-            this.y = newY;
+            this.posX = newX;
+            this.posY = newY;
         }
     }
 
-    public int getX() {
-        return x;
+    public int getPosX() {
+        return posX;
     }
 
-    public int getY() {
-        return y;
+    public int getPosY() {
+        return posY;
     }
 
     // Summons a dragon to join the tamer's collection

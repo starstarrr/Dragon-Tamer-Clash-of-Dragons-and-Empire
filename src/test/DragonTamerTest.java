@@ -19,29 +19,29 @@ public class DragonTamerTest {
 
     @Test
     public void testInitialPosition() {
-        assertEquals(0, tamer.getX());
-        assertEquals(0, tamer.getY());
+        assertEquals(0, tamer.getPosX());
+        assertEquals(0, tamer.getPosY());
     }
 
     @Test
     public void testMoveWithinBoundary() {
         tamer.move(5, 5);
-        assertEquals(5, tamer.getX());
-        assertEquals(5, tamer.getY());
+        assertEquals(5, tamer.getPosX());
+        assertEquals(5, tamer.getPosY());
     }
 
     @Test
     public void testMoveOutOfBounds() {
         tamer.move(15, 15);
-        assertEquals(0, tamer.getX());
-        assertEquals(0, tamer.getY());
+        assertEquals(0, tamer.getPosX());
+        assertEquals(0, tamer.getPosY());
         tamer.move(5, 5);
-        assertEquals(5, tamer.getX());
-        assertEquals(5, tamer.getY());
+        assertEquals(5, tamer.getPosX());
+        assertEquals(5, tamer.getPosY());
 
         tamer.move(10, 10);
-        assertEquals(5, tamer.getX());
-        assertEquals(5, tamer.getY());
+        assertEquals(5, tamer.getPosX());
+        assertEquals(5, tamer.getPosY());
 
     }
 

@@ -7,20 +7,29 @@ import java.util.Set;
 public class Dragon {
     private String type;
     private int power;
-    private int x, y;
+    private int posX;
+    private int posY;
     private boolean summoned;
     private static final int BOUNDARY_X = 10;
     private static final int BOUNDARY_Y = 10;
     private static final int TOTAL_DRAGONS = 6;
-    private static Set<String> soldierPositions = new HashSet<>(); // 记录士兵位置，避免重叠
+    private static Set<String> soldierPositions = new HashSet<>(); // Stores soldier positions to avoid overlap
 
+    /**
+     * Constructs a Dragon with a given type and power, ensuring it does not overlap
+     * with soldiers.
+     * Requires: type is a non-null string, power is a positive integer.
+     * Modifies: this.type, this.power, this.x, this.y, this.summoned
+     * Effects: Initializes a dragon with a random position that does not overlap
+     * with any soldier.
+     */
     public Dragon(String type, int power) {
         this.type = type;
         this.power = power;
         do {
-            this.x = new Random().nextInt(BOUNDARY_X);
-            this.y = new Random().nextInt(BOUNDARY_Y);
-        } while (soldierPositions.contains(this.x + "," + this.y)); // 确保不会与士兵重叠
+            this.posX = new Random().nextInt(BOUNDARY_X);
+            this.posY = new Random().nextInt(BOUNDARY_Y);
+        } while (soldierPositions.contains(this.posX + "," + this.posY)); // Ensures no overlap with soldiers
         this.summoned = false;
     }
 
@@ -32,29 +41,57 @@ public class Dragon {
         return power;
     }
 
-    public int getX() {
-        return x;
+    public int getPosX() {
+        return posX;
     }
 
-    public int getY() {
-        return y;
+    public int getPosY() {
+        return posY;
     }
 
+    /**
+     * Checks if the dragon has been summoned.
+     * Requires: Nothing
+     * Modifies: Nothing
+     * Effects: Returns true if the dragon has been summoned, otherwise returns
+     * false.
+     */
     public boolean isSummoned() {
         return summoned;
     }
 
+    /**
+     * Marks this dragon as summoned.
+     * Requires: Dragon must not have been summoned before.
+     * Modifies: this.summoned
+     * Effects: Sets the summoned status of this dragon to true.
+     */
     public void summon() {
         this.summoned = true;
     }
 
+    /**
+     * Stores the positions of all soldiers to prevent dragons from overlapping with
+     * them.
+     * Requires: soldiers is a valid array of Soldier objects.
+     * Modifies: soldierPositions
+     * Effects: Updates soldierPositions with the coordinates of each soldier.
+     */
     public static void setSoldierPositions(Soldier[] soldiers) {
-        soldierPositions.clear(); // 先清空，避免重复调用导致数据错误
+        soldierPositions.clear();
         for (Soldier soldier : soldiers) {
-            soldierPositions.add(soldier.getX() + "," + soldier.getY());
+            soldierPositions.add(soldier.getPosX() + "," + soldier.getPosY());
         }
     }
 
+    /**
+     * Generates an array of dragons with unique positions, ensuring they do not
+     * overlap with soldiers or each other.
+     * Requires: Nothing
+     * Modifies: Dragon instances and their positions
+     * Effects: Returns an array of TOTAL_DRAGONS dragons, each with a unique
+     * position.
+     */
     public static Dragon[] generateDragons() {
         Dragon[] dragons = new Dragon[TOTAL_DRAGONS];
         Set<String> dragonPositions = new HashSet<>();
@@ -63,10 +100,11 @@ public class Dragon {
             Dragon newDragon;
             do {
                 newDragon = new Dragon("Dragon" + (i + 1), 10 + new Random().nextInt(41));
-            } while (dragonPositions.contains(newDragon.getX() + "," + newDragon.getY())); // 确保龙不会重叠
+            } while (dragonPositions.contains(newDragon.getPosX() + ","
+                    + newDragon.getPosY())); // Ensures unique dragon positions
 
             dragons[i] = newDragon;
-            dragonPositions.add(newDragon.getX() + "," + newDragon.getY());
+            dragonPositions.add(newDragon.getPosX() + "," + newDragon.getPosY());
         }
 
         return dragons;

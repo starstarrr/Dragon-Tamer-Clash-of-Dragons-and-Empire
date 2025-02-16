@@ -1,5 +1,43 @@
 package model;
 
+import java.util.Random;
+
+/**
+ * Represents the Empire, which serves as the final opponent in the game.
+ * The empire has a randomly assigned battle power that the player must exceed to win.
+ */
 public class Empire {
-    
+    private int battlePower;
+    private static final int MIN_POWER = 50;
+    private static final int MAX_POWER = 100;
+
+    /**
+     * Constructs an Empire with a random battle power within the predefined range.
+     * Requires: Nothing
+     * Modifies: this.battlePower
+     * Effects: Initializes the empire with a randomly assigned battle power between MIN_POWER and MAX_POWER.
+     */
+    public Empire() {
+        
+    }
+
+    /**
+     * Retrieves the empire's battle power.
+     * Requires: Nothing
+     * Modifies: Nothing
+     * Effects: Returns the current battle power of the empire.
+     */
+    public int getBattlePower() {
+        return -1;
+    }
+
+    /**
+     * Determines if the player has won the game by comparing battle power.
+     * Requires: totalDragonPower must be a non-negative integer.
+     * Modifies: Nothing
+     * Effects: Returns true if the total power of the dragons is greater than the empire’s power, otherwise false.
+     */
+    public boolean isDefeated(int totalDragonPower) {
+        return false;
+    }
 }
