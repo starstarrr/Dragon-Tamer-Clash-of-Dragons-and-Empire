@@ -1,62 +1,93 @@
+
+
 import model.*;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.Before;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 
-/**
- * Unit tests for the GameMap class.
- */
 public class GameMapTest {
-    private GameMap game;
+    private GameMap gameMap;
+    private DragonTamer tamer;
+    private Empire empire;
 
-    @BeforeEach
+    @Before
     public void setUp() {
-        game = new GameMap();
+        gameMap = new GameMap();
+        tamer = gameMap.getTamer();
+        empire = gameMap.getEmpire();
     }
 
     @Test
-    public void testWinCondition() {
-        game.getTamer().collectStrongDragons(200);
-        game.getTamer().moveTo(game.getEmpire().getPosX(), game.getEmpire().getPosY());
-        assertTrue(game.checkWinCondition(), "Tamer should win when reaching the empire with enough power.");
+    public void testCheckWinConditionTrue() {
+        tamer.collectStrongDragons(empire.getBattlePower() + 10);
+        tamer.move(empire.getPosX(), empire.getPosY());
+        assertTrue(gameMap.checkWinCondition());
     }
 
     @Test
-    public void testLoseCondition() {
-        Soldier strongSoldier = new Soldier(game.getTamer().getTotalPower() + 10);
-        Set<String> occupiedPositions = new HashSet<>();
-        game.getTamer().moveTo(5, 5); // Ensure tamer moves to a new position
-        strongSoldier.setPosition(occupiedPositions);
-
-        game.addSoldier(strongSoldier);
-        game.getTamer().moveTo(strongSoldier.getPosX(), strongSoldier.getPosY());
-
-        assertTrue(game.checkLoseCondition(), "Tamer should lose when encountering a stronger soldier.");
+    public void testCheckWinConditionFalse() {
+        tamer.move(empire.getPosX(), empire.getPosY());
+        assertFalse(gameMap.checkWinCondition());
     }
 
     @Test
-    public void testTamerDoesNotLoseWhenStronger() {
-        Soldier weakSoldier = new Soldier(game.getTamer().getTotalPower() - 10);
-        Set<String> occupiedPositions = new HashSet<>();
-        game.getTamer().moveTo(3, 3);
-        weakSoldier.setPosition(occupiedPositions);
+    public void testCheckLoseConditionTrue() {
+        Soldier strongSoldier = new Soldier(tamer.getTotalPower() + 10);
+        while (gameMap.positionOccupied(strongSoldier.getPosX(), strongSoldier.getPosY())) {
+            strongSoldier = new Soldier(tamer.getTotalPower() + 10);
+        }
+        gameMap.addSoldier(strongSoldier);
+    
+        tamer.move(strongSoldier.getPosX() - tamer.getPosX(), strongSoldier.getPosY() - tamer.getPosY());
+        assertTrue(gameMap.checkLoseCondition());
+    }
 
-        game.addSoldier(weakSoldier);
-        game.getTamer().moveTo(weakSoldier.getPosX(), weakSoldier.getPosY());
-
-        assertFalse(game.checkLoseCondition(), "Tamer should not lose when stronger than the soldier.");
+    @Test
+    public void testCheckLoseConditionFalse() {
+        assertFalse(gameMap.checkLoseCondition());
     }
 
     @Test
     public void testAddSoldier() {
-        Soldier newSoldier = new Soldier(30);
-        int initialCount = game.getSoldiers().length;
+        Soldier newSoldier = new Soldier(20);
+        gameMap.addSoldier(newSoldier);
+        assertTrue(gameMap.getSoldiers().contains(newSoldier));
+    }
 
-        game.addSoldier(newSoldier);
-        assertEquals(initialCount + 1, game.getSoldiers().length, "New soldier should be added.");
+    @Test
+    public void testAddDragon() {
+        Dragon newDragon = new Dragon("Fire", 30);
+        gameMap.addDragon(newDragon);
+        assertTrue(gameMap.getDragons().contains(newDragon));
+    }
+
+    @Test
+    public void testPositionOccupiedBySoldier() {
+        Soldier testSoldier = gameMap.getSoldiers().get(0);
+        assertTrue(gameMap.positionOccupied(testSoldier.getPosX(), testSoldier.getPosY()));
+    }
+
+    @Test
+    public void testPositionOccupiedByDragon() {
+        Dragon testDragon = gameMap.getDragons().get(0);
+        assertTrue(gameMap.positionOccupied(testDragon.getPosX(), testDragon.getPosY()));
+    }
+
+    @Test
+    public void testPositionNotOccupied() {
+        assertFalse(gameMap.positionOccupied(0, 0));
+    }
+
+    @Test
+    public void testSetGameOver() {
+        gameMap.setGameOver();
+        assertTrue(gameMap.isGameOver());
+    }
+
+    @Test
+    public void testIsGameOverInitialState() {
+        assertFalse(gameMap.isGameOver());
     }
 }
-

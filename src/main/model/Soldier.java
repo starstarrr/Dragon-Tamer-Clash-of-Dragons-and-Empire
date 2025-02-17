@@ -4,14 +4,19 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
+/**
+ * Represents a Soldier in the game.
+ * Soldiers have power levels and unique positions on the map.
+ * The tamer must have more power to defeat them; otherwise, the game ends.
+ */
 public class Soldier {
     private int power;
     private int posX;
     private int posY;
     private static final int BOUNDARY_X = 10;
     private static final int BOUNDARY_Y = 10;
-    private static final int MIN_SOLDIERS = 4;
-    private static final int MAX_SOLDIERS = 8;
+    private static final int MIN_SOLDIERS = 3;
+    private static final int MAX_SOLDIERS = 5;
 
     /**
      * Requires: power must be a positive integer.

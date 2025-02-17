@@ -4,6 +4,11 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
+/**
+ * Represents a Dragon in the game.
+ * Each dragon has a type, power, and a position on the map.
+ * Dragons can be summoned by the tamer and must not overlap with soldiers.
+ */
 public class Dragon {
     private String type;
     private int power;

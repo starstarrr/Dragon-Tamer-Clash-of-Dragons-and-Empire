@@ -24,8 +24,8 @@ This game is designed for players who enjoy simple adventure and strategy games.
 3. **As a user, I want to encounter patrolling soldiers with varying battle power randomly placed on the map**
    The game will display the position of each patrolling soldiers(with different battle power), who are randomly appeared. The user must avoid the soldiers while gathering dragons. If the dragon tamer encounter a soldier, her dragons' total battle power will be compared to the soldier’s.(if the dragon's battle power is lower, then the game will be lost)
 
-4. **As a user, I want to be able to add more dragons to the space by obtaining a randomly appearing "?" key**
-   Collecting a "?" key in the space will allow the user to place additional dragons in the space, strategically increasing the dragon's total battle power.
+4. **As a user, I want to be able to add more dragons to the space**
+   The user will be able to place additional dragons in the space, strategically increasing the dragon's total battle power.
 
 5. **As a user, I want to view a list of all collected dragons including their positions, types, battle power, summoned    status and the total power in real time.**
    The user will be able to view each dragon’s positions, types, individual battle power, summoned status, and the total power in a list, which helps the user strategize for battles against soldiers and the final confrontation with the empire.

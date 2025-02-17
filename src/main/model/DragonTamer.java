@@ -3,6 +3,12 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents the Dragon Tamer controlled by the player.
+ * The tamer can move, collect dragons, and interact with the game world.
+ * The tamer's strength depends on the power of collected dragons.
+ */
+
 public class DragonTamer {
     private int posX;
     private int posY;

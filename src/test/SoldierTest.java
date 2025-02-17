@@ -19,7 +19,7 @@ public class SoldierTest {
 
     @Test
     public void testGenerateSoldiersSize() {
-        assertTrue(soldiers.length >= 4 && soldiers.length <= 8);
+        assertTrue(soldiers.length >= 3 && soldiers.length <= 5);
     }
 
     @Test
