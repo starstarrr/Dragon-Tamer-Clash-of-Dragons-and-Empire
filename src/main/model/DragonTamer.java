@@ -133,7 +133,20 @@ public class DragonTamer implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        
+        json.put("posX", posX);
+        json.put("posY", posY);
+
+        JSONArray collected = new JSONArray();
+        for (Dragon d : collectedDragons) {
+            collected.put(d.toJson());
+        }
+        json.put("collectedDragons", collected);
+
+        JSONArray available = new JSONArray();
+        for (Dragon d : availableDragons) {
+            available.put(d.toJson());
+        }
+        json.put("availableDragons", available);
 
 
         return json;

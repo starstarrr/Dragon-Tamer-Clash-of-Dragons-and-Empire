@@ -67,7 +67,10 @@ public class Empire implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        
+        json.put("battlePower", battlePower);
+
+        json.put("posX", EMPIRE_X);
+        json.put("posY", EMPIRE_Y);
 
         return json;
     }

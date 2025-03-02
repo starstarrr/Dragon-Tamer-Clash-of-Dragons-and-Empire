@@ -144,6 +144,27 @@ public class GameMap implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
+        json.put("gameOver", gameOver);
+
+        // empire
+        json.put("empire", empire.toJson());
+
+        // tamer
+        json.put("tamer", tamer.toJson());
+
+        // dragons
+        JSONArray dragonArray = new JSONArray();
+        for (Dragon d : dragons) {
+            dragonArray.put(d.toJson());
+        }
+        json.put("dragons", dragonArray);
+
+        // soldiers
+        JSONArray soldierArray = new JSONArray();
+        for (Soldier s : soldiers) {
+            soldierArray.put(s.toJson());
+        }
+        json.put("soldiers", soldierArray);
 
         return json;
     }

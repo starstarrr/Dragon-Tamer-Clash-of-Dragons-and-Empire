@@ -83,7 +83,9 @@ public class Soldier implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-
+        json.put("power", power);
+        json.put("posX", posX);
+        json.put("posY", posY);
         return json;
     }
 }
