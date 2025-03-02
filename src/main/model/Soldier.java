@@ -4,65 +4,37 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
-
-
-/**
- * Represents a Soldier in the game.
- * Soldiers have power levels and unique positions on the map.
- * The tamer must have more power to defeat them; otherwise, the game ends.
- */
-public class Soldier{
+public class Soldier {
     private int power;
     private int posX;
     private int posY;
     private static final int BOUNDARY_X = 10;
     private static final int BOUNDARY_Y = 10;
-    private static final int MIN_SOLDIERS = 3;
-    private static final int MAX_SOLDIERS = 5;
+    private static final int TOTAL_SOLDIERS = 4;
+    private static final int FIXED_POWER = 20;
 
-    /**
-     * Requires: power must be a positive integer.
-     * Modifies: this.power
-     * Effects: Initializes the soldier with the given power.
-     */
-    public Soldier(int power) {
-        this.power = power;
+    public Soldier() {
+        this.power = FIXED_POWER;
     }
 
-    /**
-     * Requires: occupiedPositions is a valid Set of already occupied positions.
-     * Modifies: this.x, this.y, occupiedPositions
-     * Effects: Assigns a unique position to the soldier within the defined
-     * boundary.
-     */
     public void setPosition(Set<String> occupiedPositions) {
-        Random random = new Random();
+        Random rand = new Random();
         String pos;
         do {
-            this.posX = random.nextInt(BOUNDARY_X);
-            this.posY = random.nextInt(BOUNDARY_Y);
+            this.posX = rand.nextInt(BOUNDARY_X);
+            this.posY = rand.nextInt(BOUNDARY_Y);
             pos = this.posX + "," + this.posY;
-        } while (occupiedPositions.contains(pos)); // Ensure no overlap
+        } while (occupiedPositions.contains(pos));
         occupiedPositions.add(pos);
     }
 
-    /**
-     * Requires: Nothing
-     * Modifies: Soldiers' positions and ensures uniqueness in occupied positions.
-     * Effects: Returns an array of soldiers (4 to 8 in quantity) with unique
-     * positions.
-     */
     public static Soldier[] generateSoldiers() {
-        Random random = new Random();
-        int numSoldiers = MIN_SOLDIERS + random.nextInt(MAX_SOLDIERS - MIN_SOLDIERS + 1);
-        Soldier[] soldiers = new Soldier[numSoldiers];
+        Soldier[] soldiers = new Soldier[TOTAL_SOLDIERS];
         Set<String> occupiedPositions = new HashSet<>();
-
-        for (int i = 0; i < numSoldiers; i++) {
-            soldiers[i] = new Soldier(10 + random.nextInt(41)); // Power between 10-50
+        for (int i = 0; i < TOTAL_SOLDIERS; i++) {
+            soldiers[i] = new Soldier();
             soldiers[i].setPosition(occupiedPositions);
         }
-
         return soldiers;
     }
 
@@ -77,9 +49,4 @@ public class Soldier{
     public int getPosY() {
         return posY;
     }
-
-    
-
-  
-    
 }

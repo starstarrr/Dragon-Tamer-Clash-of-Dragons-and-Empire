@@ -3,49 +3,34 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-
-
 /**
  * Represents the game map, containing the tamer, dragons, soldiers, and the
  * empire.
  * It manages movement, interactions, win/loss conditions, and overall game
  * state.
  */
-public class GameMap{
+public class GameMap {
     private DragonTamer tamer;
     private List<Dragon> dragons;
     private List<Soldier> soldiers;
     private Empire empire;
     private boolean gameOver;
 
-    /**
-     * Initializes the game with a tamer, random dragons, soldiers, and the empire.
-     * Requires: Nothing
-     * Modifies: this.tamer, this.dragons, this.soldiers, this.empire
-     * Effects: Initializes the game entities and ensures no overlapping positions.
-     */
     public GameMap() {
-        this.dragons = new ArrayList<>(List.of(Dragon.generateDragons()));
         this.soldiers = new ArrayList<>(List.of(Soldier.generateSoldiers()));
+        this.dragons = new ArrayList<>(List.of(Dragon.generateDragons()));
+        Dragon.setSoldierPositions(soldiers.toArray(new Soldier[0]));
         this.empire = new Empire();
         this.tamer = new DragonTamer(dragons);
         this.gameOver = false;
     }
-
-    public GameMap(boolean empty) {
-        this.dragons = new ArrayList<>();
-        this.soldiers = new ArrayList<>();
-        this.empire = new Empire();
-        this.tamer = new DragonTamer(dragons);
-        this.gameOver = false;
-    }
-
-
 
     public DragonTamer getTamer() {
         return tamer;
+    }
+
+    public List<Dragon> getDragons() {
+        return dragons;
     }
 
     public List<Soldier> getSoldiers() {
@@ -56,16 +41,6 @@ public class GameMap{
         return empire;
     }
 
-    public List<Dragon> getDragons() {
-        return dragons;
-    }
-
-    /**
-     * Checks if the tamer has won by reaching the empire with sufficient power.
-     * Requires: Nothing
-     * Modifies: Nothing
-     * Effects: Returns true if tamer's power is greater than the empire's.
-     */
     public boolean checkWinCondition() {
         return tamer.getPosX() == empire.getPosX()
                 &&
@@ -74,63 +49,10 @@ public class GameMap{
                 tamer.getTotalPower() > empire.getBattlePower();
     }
 
-    /**
-     * Checks if the tamer has lost by encountering a stronger soldier.
-     * Requires: Nothing
-     * Modifies: Nothing
-     * Effects: Returns true if any soldier at the same position has more power than
-     * the tamer.
-     */
     public boolean checkLoseCondition() {
         for (Soldier soldier : soldiers) {
             if (soldier.getPosX() == tamer.getPosX() && soldier.getPosY() == tamer.getPosY()) {
-                if (tamer.getTotalPower() < soldier.getPower()) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Adds a new soldier to the map.
-     * Requires: soldier is not null
-     * Modifies: this.soldiers
-     * Effects: Adds a soldier to the existing soldiers list.
-     */
-    public void addSoldier(Soldier soldier) {
-        if (soldier != null) {
-            soldiers.add(soldier);
-        }
-    }
-
-    /**
-     * Adds a new dragon to the map.
-     * Requires: dragon is not null
-     * Modifies: this.dragons
-     * Effects: Adds a dragon to the list.
-     */
-    public void addDragon(Dragon dragon) {
-        if (dragon != null) {
-            dragons.add(dragon);
-        }
-    }
-
-    /**
-     * Checks if a given position is occupied by a dragon or a soldier.
-     * Requires: x, y within bounds
-     * Modifies: Nothing
-     * Effects: Returns true if a position is occupied.
-     */
-    public boolean positionOccupied(int x, int y) {
-        for (Soldier soldier : soldiers) {
-            if (soldier.getPosX() == x && soldier.getPosY() == y) {
-                return true;
-            }
-        }
-        for (Dragon dragon : dragons) {
-            if (dragon.getPosX() == x && dragon.getPosY() == y) {
-                return true;
+                return tamer.getTotalPower() < soldier.getPower();
             }
         }
         return false;
@@ -140,28 +62,19 @@ public class GameMap{
         this.gameOver = true;
     }
 
-    /**
-     * Checks if the game is over.
-     * Requires: Nothing
-     * Modifies: Nothing
-     * Effects: Returns true if the game is over, otherwise returns false.
-     */
     public boolean isGameOver() {
         return gameOver;
     }
 
-        
-
-
-    public void setGameOver(boolean gameOver) {
-        this.gameOver = gameOver;
+    public void addSoldier(Soldier soldier) {
+        if (soldier != null) {
+            soldiers.add(soldier);
+        }
     }
 
-    public void setEmpire(Empire empire) {
-        this.empire = empire;
+    public void addDragon(Dragon dragon) {
+        if (dragon != null) {
+            dragons.add(dragon);
+        }
     }
-    
-    
-
-
 }

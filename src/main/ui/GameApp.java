@@ -4,6 +4,8 @@ import model.*;
 
 import java.util.List;
 import java.util.Scanner;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * GameUI handles the console-based user interaction.
@@ -24,13 +26,13 @@ public class GameApp {
 
         while (!gameMap.checkWinCondition() && !gameMap.checkLoseCondition()) {
             System.out.print(
-                    "➡️ Enter move (W/A/S/D to move, Q to quit, ADD DRAGONS to add a dragon, REVIEW COLLECTED DRAGONS to check collected dragons): ");
+                    "➡️ Enter move (W/A/S/D to move, Q to quit, ADD DRAGON to add a dragon, REVIEW COLLECTED DRAGONS to check collected dragons): ");
             String input = scanner.nextLine().trim().toUpperCase();
 
             if (input.equals("Q")) {
                 System.out.println("💀 Game Over! You quit the game.");
                 break;
-            } else if (input.equals("ADD DRAGONS")) {
+            } else if (input.equals("ADD DRAGON")) {
                 addDragonManually();
                 displayGameState();
                 continue;
@@ -65,14 +67,13 @@ public class GameApp {
     }
 
     private void checkInteractions() {
-
         int tamerX = gameMap.getTamer().getPosX();
         int tamerY = gameMap.getTamer().getPosY();
 
         for (Dragon dragon : gameMap.getDragons()) {
             if (!dragon.isSummoned() && dragon.getPosX() == tamerX && dragon.getPosY() == tamerY) {
                 gameMap.getTamer().summonDragon(dragon);
-                System.out.println(" Collected a Dragon (" + dragon.getType() + ")! Power: " + dragon.getPower());
+                System.out.println("🔥 Collected a Dragon (" + dragon.getType() + ")! Power: " + dragon.getPower());
             }
         }
 
@@ -81,11 +82,11 @@ public class GameApp {
                 int tamerPower = gameMap.getTamer().getTotalPower();
                 int soldierPower = soldier.getPower();
 
-                System.out.println("\n You encountered a Soldier! (Power: " + soldierPower + ")");
-                System.out.println(" Your current power: " + tamerPower);
+                System.out.println("\n⚔️ You encountered a Soldier! (Power: " + soldierPower + ")");
+                System.out.println("🏋️ Your current power: " + tamerPower);
 
                 if (tamerPower < soldierPower) {
-                    System.out.println(" Captured by the soldier! Game Over!");
+                    System.out.println("💀 Captured by the soldier! Game Over!");
                     gameMap.setGameOver();
                 } else {
                     System.out.println("⚔️ Defeated the soldier! You continue your journey.");
@@ -97,7 +98,7 @@ public class GameApp {
     private void handleMove(String input) {
         int dx = 0, dy = 0;
 
-        switch (input.toUpperCase()) {
+        switch (input) {
             case "W":
                 dy = 1;
                 break;
@@ -111,7 +112,7 @@ public class GameApp {
                 dx = 1;
                 break;
             default:
-                System.out.println("Invalid move! Use W, A, S, or D.");
+                System.out.println("❌ Invalid move! Use W, A, S, or D.");
                 return;
         }
 
@@ -120,22 +121,20 @@ public class GameApp {
 
     private void displayGameState() {
         DragonTamer tamer = gameMap.getTamer();
-        System.out.println("\n===  Current Game State ===");
-        System.out.println(" Tamer Position: (" + tamer.getPosX() + ", " + tamer.getPosY() + ")");
-        System.out.println(" Collected Dragons: " + tamer.getCollectedDragons().size());
-        System.out.println(" Total Power: " + tamer.getTotalPower());
+        System.out.println("\n=== 🗺️ Current Game State ===");
+        System.out.println("🚶 Tamer Position: (" + tamer.getPosX() + ", " + tamer.getPosY() + ")");
+        System.out.println("🐉 Collected Dragons: " + tamer.getCollectedDragons().size());
+        System.out.println("💪 Total Power: " + tamer.getTotalPower());
+        System.out.println("🏰 Empire Power: " + gameMap.getEmpire().getBattlePower());
+        System.out.println("🏰 Empire Location: (" + gameMap.getEmpire().getPosX() + ", " + gameMap.getEmpire().getPosY() + ")");
 
-        System.out.println(" Empire Power: " + gameMap.getEmpire().getBattlePower());
-        System.out.println(
-                " Empire Location: (" + gameMap.getEmpire().getPosX() + ", " + gameMap.getEmpire().getPosY() + ")");
-
-        System.out.println("\n **Dragons on the Map:**");
+        System.out.println("\n** 🐲 Dragons on the Map **");
         for (Dragon dragon : gameMap.getDragons()) {
             System.out.println("   - " + dragon.getType() + " at (" + dragon.getPosX() + ", " + dragon.getPosY()
                     + "), Power: " + dragon.getPower());
         }
 
-        System.out.println("\n**Soldiers on the Map:**");
+        System.out.println("\n** 🏹 Soldiers on the Map **");
         for (Soldier soldier : gameMap.getSoldiers()) {
             System.out.println("   - Soldier at (" + soldier.getPosX() + ", " + soldier.getPosY() + "), Power: "
                     + soldier.getPower());
@@ -160,14 +159,21 @@ public class GameApp {
             return;
         }
 
+        Set<String> occupiedPositions = new HashSet<>();
+        for (Dragon dragon : gameMap.getDragons()) {
+            occupiedPositions.add(dragon.getPosX() + "," + dragon.getPosY());
+        }
+        for (Soldier soldier : gameMap.getSoldiers()) {
+            occupiedPositions.add(soldier.getPosX() + "," + soldier.getPosY());
+        }
+
         Dragon newDragon;
         do {
             newDragon = new Dragon(type, power);
-        } while (gameMap.positionOccupied(newDragon.getPosX(), newDragon.getPosY())); 
+        } while (occupiedPositions.contains(newDragon.getPosX() + "," + newDragon.getPosY()));
 
         gameMap.addDragon(newDragon);
         System.out.println("✅ Dragon added: " + type + " (Power: " + power + ") at (" + newDragon.getPosX() + ", "
                 + newDragon.getPosY() + ")");
     }
-
 }
