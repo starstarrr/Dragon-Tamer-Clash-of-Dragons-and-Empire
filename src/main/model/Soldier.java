@@ -4,16 +4,14 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
-import org.json.JSONObject;
 
-import persistence.Writable;
 
 /**
  * Represents a Soldier in the game.
  * Soldiers have power levels and unique positions on the map.
  * The tamer must have more power to defeat them; otherwise, the game ends.
  */
-public class Soldier implements Writable {
+public class Soldier{
     private int power;
     private int posX;
     private int posY;
@@ -80,12 +78,8 @@ public class Soldier implements Writable {
         return posY;
     }
 
-    @Override
-    public JSONObject toJson() {
-        JSONObject json = new JSONObject();
-        json.put("power", power);
-        json.put("posX", posX);
-        json.put("posY", posY);
-        return json;
-    }
+    
+
+  
+    
 }

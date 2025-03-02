@@ -6,7 +6,6 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistence.Writable;
 
 /**
  * Represents the game map, containing the tamer, dragons, soldiers, and the
@@ -14,7 +13,7 @@ import persistence.Writable;
  * It manages movement, interactions, win/loss conditions, and overall game
  * state.
  */
-public class GameMap implements Writable {
+public class GameMap{
     private DragonTamer tamer;
     private List<Dragon> dragons;
     private List<Soldier> soldiers;
@@ -34,6 +33,16 @@ public class GameMap implements Writable {
         this.tamer = new DragonTamer(dragons);
         this.gameOver = false;
     }
+
+    public GameMap(boolean empty) {
+        this.dragons = new ArrayList<>();
+        this.soldiers = new ArrayList<>();
+        this.empire = new Empire();
+        this.tamer = new DragonTamer(dragons);
+        this.gameOver = false;
+    }
+
+
 
     public DragonTamer getTamer() {
         return tamer;
@@ -141,31 +150,18 @@ public class GameMap implements Writable {
         return gameOver;
     }
 
-    @Override
-    public JSONObject toJson() {
-        JSONObject json = new JSONObject();
-        json.put("gameOver", gameOver);
+        
 
-        // empire
-        json.put("empire", empire.toJson());
 
-        // tamer
-        json.put("tamer", tamer.toJson());
-
-        // dragons
-        JSONArray dragonArray = new JSONArray();
-        for (Dragon d : dragons) {
-            dragonArray.put(d.toJson());
-        }
-        json.put("dragons", dragonArray);
-
-        // soldiers
-        JSONArray soldierArray = new JSONArray();
-        for (Soldier s : soldiers) {
-            soldierArray.put(s.toJson());
-        }
-        json.put("soldiers", soldierArray);
-
-        return json;
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
     }
+
+    public void setEmpire(Empire empire) {
+        this.empire = empire;
+    }
+    
+    
+
+
 }

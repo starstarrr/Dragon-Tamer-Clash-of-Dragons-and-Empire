@@ -5,14 +5,14 @@ import java.util.Random;
 import java.util.Set;
 import org.json.JSONObject;
 
-import persistence.Writable;
+
 
 /**
  * Represents a Dragon in the game.
  * Each dragon has a type, power, and a position on the map.
  * Dragons can be summoned by the tamer and must not overlap with soldiers.
  */
-public class Dragon implements Writable {
+public class Dragon {
     private String type;
     private int power;
     private int posX;
@@ -119,14 +119,4 @@ public class Dragon implements Writable {
     }
 
 
-    @Override
-    public JSONObject toJson() {
-        JSONObject json = new JSONObject();
-        json.put("type", type);
-        json.put("power", power);
-        json.put("posX", posX);
-        json.put("posY", posY);
-        json.put("summoned", summoned);
-        return json;
-    }
 }

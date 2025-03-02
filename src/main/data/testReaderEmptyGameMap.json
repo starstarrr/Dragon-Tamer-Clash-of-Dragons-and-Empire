@@ -1,0 +1,118 @@
+{
+    "empire": {
+        "posX": 9,
+        "posY": 9,
+        "battlePower": 75
+    },
+    "soldiers": [
+        {
+            "posX": 5,
+            "posY": 7,
+            "power": 38
+        },
+        {
+            "posX": 1,
+            "posY": 5,
+            "power": 38
+        },
+        {
+            "posX": 1,
+            "posY": 3,
+            "power": 21
+        }
+    ],
+    "gameOver": false,
+    "tamer": {
+        "posX": 0,
+        "posY": 0,
+        "availableDragons": [
+            {
+                "posX": 9,
+                "posY": 7,
+                "summoned": false,
+                "power": 39,
+                "type": "Dragon1"
+            },
+            {
+                "posX": 7,
+                "posY": 5,
+                "summoned": false,
+                "power": 24,
+                "type": "Dragon2"
+            },
+            {
+                "posX": 4,
+                "posY": 9,
+                "summoned": false,
+                "power": 20,
+                "type": "Dragon3"
+            },
+            {
+                "posX": 6,
+                "posY": 3,
+                "summoned": false,
+                "power": 17,
+                "type": "Dragon4"
+            },
+            {
+                "posX": 3,
+                "posY": 4,
+                "summoned": false,
+                "power": 47,
+                "type": "Dragon5"
+            },
+            {
+                "posX": 4,
+                "posY": 6,
+                "summoned": false,
+                "power": 43,
+                "type": "Dragon6"
+            }
+        ],
+        "collectedDragons": []
+    },
+    "dragons": [
+        {
+            "posX": 9,
+            "posY": 7,
+            "summoned": false,
+            "power": 39,
+            "type": "Dragon1"
+        },
+        {
+            "posX": 7,
+            "posY": 5,
+            "summoned": false,
+            "power": 24,
+            "type": "Dragon2"
+        },
+        {
+            "posX": 4,
+            "posY": 9,
+            "summoned": false,
+            "power": 20,
+            "type": "Dragon3"
+        },
+        {
+            "posX": 6,
+            "posY": 3,
+            "summoned": false,
+            "power": 17,
+            "type": "Dragon4"
+        },
+        {
+            "posX": 3,
+            "posY": 4,
+            "summoned": false,
+            "power": 47,
+            "type": "Dragon5"
+        },
+        {
+            "posX": 4,
+            "posY": 6,
+            "summoned": false,
+            "power": 43,
+            "type": "Dragon6"
+        }
+    ]
+}

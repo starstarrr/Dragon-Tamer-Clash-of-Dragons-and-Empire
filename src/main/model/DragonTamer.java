@@ -6,7 +6,7 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistence.Writable;
+
 
 /**
  * Represents the Dragon Tamer controlled by the player.
@@ -14,7 +14,7 @@ import persistence.Writable;
  * The tamer's strength depends on the power of collected dragons.
  */
 
-public class DragonTamer implements Writable {
+public class DragonTamer {
     private int posX;
     private int posY;
     private List<Dragon> collectedDragons;
@@ -130,26 +130,7 @@ public class DragonTamer implements Writable {
         }
     }
 
-    @Override
-    public JSONObject toJson() {
-        JSONObject json = new JSONObject();
-        json.put("posX", posX);
-        json.put("posY", posY);
+   
 
-        JSONArray collected = new JSONArray();
-        for (Dragon d : collectedDragons) {
-            collected.put(d.toJson());
-        }
-        json.put("collectedDragons", collected);
-
-        JSONArray available = new JSONArray();
-        for (Dragon d : availableDragons) {
-            available.put(d.toJson());
-        }
-        json.put("availableDragons", available);
-
-
-        return json;
-    }
 
 }
