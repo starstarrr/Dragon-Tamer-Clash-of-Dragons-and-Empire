@@ -36,6 +36,11 @@ This game is designed for players who enjoy simple adventure and strategy games.
 7. **As a user, I want to see feedback when I successfully defeat the empire**  
    The game will show a victory message upon completing the task.
 
+8. **As a user, I want to be able to manually save the entire game state**
+    The user will have an option to save all current progress—including the tamer’s position, collected dragons, soldier placements, and the empire’s status—so that they can pause and return later without losing any progress.
+
+9. **As a user, I want to be able to load a previously saved game state from a file**
+   The user will be able to restore the game exactly to the saved point, ensuring no collected dragons, positions, or progress are lost when resuming play at a later time.
    
 
 
