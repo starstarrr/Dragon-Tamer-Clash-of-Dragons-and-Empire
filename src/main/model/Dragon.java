@@ -122,6 +122,7 @@ public class Dragon implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
+
         return json;
     }
 }

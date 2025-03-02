@@ -68,6 +68,7 @@ public class Empire implements Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         
+
         return json;
     }
 

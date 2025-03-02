@@ -145,8 +145,6 @@ public class GameMap implements Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
 
-        
-
         return json;
     }
 }

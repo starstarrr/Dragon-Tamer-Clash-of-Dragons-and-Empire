@@ -83,7 +83,7 @@ public class Soldier implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        
+
         return json;
     }
 }
