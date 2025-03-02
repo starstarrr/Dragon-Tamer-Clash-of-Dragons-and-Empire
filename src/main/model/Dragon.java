@@ -122,11 +122,6 @@ public class Dragon implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("type", type);
-        json.put("power", power);
-        json.put("posX", posX);
-        json.put("posY", posY);
-        json.put("summoned", summoned);
         return json;
     }
 }

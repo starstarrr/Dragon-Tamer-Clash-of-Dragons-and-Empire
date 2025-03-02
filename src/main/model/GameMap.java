@@ -3,13 +3,18 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /**
  * Represents the game map, containing the tamer, dragons, soldiers, and the
  * empire.
  * It manages movement, interactions, win/loss conditions, and overall game
  * state.
  */
-public class GameMap {
+public class GameMap implements Writable {
     private DragonTamer tamer;
     private List<Dragon> dragons;
     private List<Soldier> soldiers;
@@ -134,5 +139,14 @@ public class GameMap {
      */
     public boolean isGameOver() {
         return gameOver;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+
+        
+
+        return json;
     }
 }

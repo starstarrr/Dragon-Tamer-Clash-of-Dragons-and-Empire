@@ -2,12 +2,16 @@ package model;
 
 import java.util.Random;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /**
  * Represents the Empire, which serves as the final opponent in the game.
  * The empire has a randomly assigned battle power that the player must exceed
  * to win.
  */
-public class Empire {
+public class Empire implements Writable {
     private int battlePower;
     private static final int MIN_POWER = 50;
     private static final int MAX_POWER = 100;
@@ -58,6 +62,13 @@ public class Empire {
      */
     public int getPosY() {
         return EMPIRE_Y;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        
+        return json;
     }
 
 }

@@ -4,12 +4,16 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /**
  * Represents a Soldier in the game.
  * Soldiers have power levels and unique positions on the map.
  * The tamer must have more power to defeat them; otherwise, the game ends.
  */
-public class Soldier {
+public class Soldier implements Writable {
     private int power;
     private int posX;
     private int posY;
@@ -30,7 +34,8 @@ public class Soldier {
     /**
      * Requires: occupiedPositions is a valid Set of already occupied positions.
      * Modifies: this.x, this.y, occupiedPositions
-     * Effects: Assigns a unique position to the soldier within the defined boundary.
+     * Effects: Assigns a unique position to the soldier within the defined
+     * boundary.
      */
     public void setPosition(Set<String> occupiedPositions) {
         Random random = new Random();
@@ -46,7 +51,8 @@ public class Soldier {
     /**
      * Requires: Nothing
      * Modifies: Soldiers' positions and ensures uniqueness in occupied positions.
-     * Effects: Returns an array of soldiers (4 to 8 in quantity) with unique positions.
+     * Effects: Returns an array of soldiers (4 to 8 in quantity) with unique
+     * positions.
      */
     public static Soldier[] generateSoldiers() {
         Random random = new Random();
@@ -72,5 +78,12 @@ public class Soldier {
 
     public int getPosY() {
         return posY;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        
+        return json;
     }
 }

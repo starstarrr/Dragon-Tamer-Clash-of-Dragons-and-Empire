@@ -3,13 +3,18 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /**
  * Represents the Dragon Tamer controlled by the player.
  * The tamer can move, collect dragons, and interact with the game world.
  * The tamer's strength depends on the power of collected dragons.
  */
 
-public class DragonTamer {
+public class DragonTamer implements Writable {
     private int posX;
     private int posY;
     private List<Dragon> collectedDragons;
@@ -123,6 +128,13 @@ public class DragonTamer {
             this.posX = x;
             this.posY = y;
         }
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        
+        return json;
     }
 
 }
