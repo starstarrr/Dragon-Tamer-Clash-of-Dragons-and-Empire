@@ -1,0 +1,11 @@
+{
+    "posX": 3,
+    "posY": 4,
+    "collectedDragons": [{
+        "posX": 5,
+        "posY": 6,
+        "summoned": false,
+        "power": 50,
+        "type": "Fire Dragon"
+    }]
+}

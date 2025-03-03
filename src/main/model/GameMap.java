@@ -3,19 +3,30 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /**
  * Represents the game map, containing the tamer, dragons, soldiers, and the
  * empire.
  * It manages movement, interactions, win/loss conditions, and overall game
  * state.
  */
-public class GameMap {
+public class GameMap implements Writable {
     private DragonTamer tamer;
     private List<Dragon> dragons;
     private List<Soldier> soldiers;
     private Empire empire;
     private boolean gameOver;
 
+    /**
+     * Constructs a new GameMap with initialized elements.
+     * Effects: Initializes the game map with a tamer, dragons, soldiers, and an
+     * empire.
+     * Modifies: this
+     */
     public GameMap() {
         this.soldiers = new ArrayList<>(List.of(Soldier.generateSoldiers()));
         this.dragons = new ArrayList<>(List.of(Dragon.generateDragons()));
@@ -41,6 +52,11 @@ public class GameMap {
         return empire;
     }
 
+    /**
+     * Checks if the player has won the game.
+     * Effects: Returns true if the tamer reaches the empire and has enough power to
+     * defeat it.
+     */
     public boolean checkWinCondition() {
         return tamer.getPosX() == empire.getPosX()
                 &&
@@ -49,6 +65,10 @@ public class GameMap {
                 tamer.getTotalPower() > empire.getBattlePower();
     }
 
+    /**
+     * Checks if the player has lost the game.
+     * Effects: Returns true if the tamer encounters a soldier with greater power.
+     */
     public boolean checkLoseCondition() {
         for (Soldier soldier : soldiers) {
             if (soldier.getPosX() == tamer.getPosX() && soldier.getPosY() == tamer.getPosY()) {
@@ -62,19 +82,65 @@ public class GameMap {
         this.gameOver = true;
     }
 
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
+    }
+
+    /**
+     * Checks if the game is over.
+     * Effects: Returns true if the game has ended.
+     */
     public boolean isGameOver() {
         return gameOver;
     }
 
+    /**
+     * Adds a soldier to the game.
+     * Effects: Adds a soldier to the list of soldiers if it is not null.
+     * Modifies: this.soldiers
+     */
     public void addSoldier(Soldier soldier) {
         if (soldier != null) {
             soldiers.add(soldier);
         }
     }
 
+    /**
+     * Adds a dragon to the game.
+     * Effects: Adds a dragon to the list of dragons if it is not null.
+     * Modifies: this.dragons
+     */
     public void addDragon(Dragon dragon) {
         if (dragon != null) {
             dragons.add(dragon);
         }
     }
+
+    /**
+     * Converts the game map to a JSON representation.
+     * Effects: Returns a JSONObject containing all relevant game map data.
+     */
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("tamer", tamer.toJson());
+
+        JSONArray dragonsArray = new JSONArray();
+        for (Dragon d : dragons) {
+            dragonsArray.put(d.toJson());
+        }
+        json.put("dragons", dragonsArray);
+
+        json.put("gameOver", gameOver);
+        return json;
+    }
+
+    public void setDragons(List<Dragon> dragons) {
+        this.dragons = new ArrayList<>(dragons);
+    }
+
+    public void setSoldiers(List<Soldier> soldiers) {
+        this.soldiers = new ArrayList<>(soldiers);
+    }
+
 }

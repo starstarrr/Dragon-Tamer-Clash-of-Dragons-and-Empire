@@ -6,6 +6,8 @@ import model.Empire;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.json.JSONObject;
+
 public class EmpireTest {
     private Empire empire;
 
@@ -46,4 +48,16 @@ public class EmpireTest {
         assertEquals(9, empire.getPosX());
         assertEquals(9, empire.getPosY());
     }
+
+
+    @Test
+    void testToJson() {
+        JSONObject json = empire.toJson();
+        assertEquals(75, json.getInt("battlePower")); 
+        assertEquals(9, json.getInt("posX")); 
+        assertEquals(9, json.getInt("posY"));
+    }
+
+
+
 }

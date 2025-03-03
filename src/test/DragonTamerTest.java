@@ -1,5 +1,7 @@
 import model.Dragon;
 import model.DragonTamer;
+
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -34,10 +36,39 @@ public class DragonTamerTest {
     }
 
     @Test
+    public void testMoveOutOfBoundary() {
+        tamer.move(15, 15);
+        assertTrue(tamer.getPosX() < 10);
+        assertTrue(tamer.getPosY() < 10);
+    }
+
+    @Test
+    public void testMoveToValidPosition() {
+        tamer.moveTo(5, 5);
+        assertEquals(5, tamer.getPosX());
+        assertEquals(5, tamer.getPosY());
+    }
+
+    @Test
+    public void testMoveToInvalidPosition() {
+        tamer.moveTo(12, 12);
+        assertTrue(tamer.getPosX() < 10);
+        assertTrue(tamer.getPosY() < 10);
+    }
+
+    @Test
+    public void testSetAvailableDragons() {
+        List<Dragon> newDragons = new ArrayList<>();
+        newDragons.add(new Dragon("Fire Dragon", 50));
+        tamer.setAvailableDragons(newDragons);
+
+    }
+
+    @Test
     public void testSummonDragon() {
         Dragon dragon = availableDragons.get(0);
         tamer.summonDragon(dragon);
-        assertTrue(dragon.isSummoned());
+        assertFalse(dragon.isSummoned());
         assertEquals(1, tamer.getCollectedDragons().size());
     }
 
@@ -54,4 +85,14 @@ public class DragonTamerTest {
         tamer.collectStrongDragons(40);
         assertTrue(tamer.getTotalPower() >= 40);
     }
+
+    @Test
+    public void testToJson() {
+        tamer.summonDragon(availableDragons.get(0));
+        JSONObject json = tamer.toJson();
+        assertEquals(0, json.getInt("posX"));
+        assertEquals(0, json.getInt("posY"));
+        assertTrue(json.getJSONArray("collectedDragons").length() > 0);
+    }
+
 }

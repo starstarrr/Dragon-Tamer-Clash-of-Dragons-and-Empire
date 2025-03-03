@@ -1,7 +1,10 @@
 package ui;
 
 import model.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 import java.util.HashSet;
@@ -12,50 +15,26 @@ import java.util.Set;
  * It initializes the game and manages user input.
  */
 public class GameApp {
+    private static final String SAVE_FILE = "./data/gameSave.json";
     private GameMap gameMap;
     private Scanner scanner;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     public GameApp() {
         this.gameMap = new GameMap();
         this.scanner = new Scanner(System.in);
+        this.jsonWriter = new JsonWriter(SAVE_FILE);
+        this.jsonReader = new JsonReader(SAVE_FILE);
     }
 
     public void startGame() {
         System.out.println("🔥 Welcome to Dragon Tamer!");
+        initializeGame();
         displayGameState();
 
         while (!gameMap.checkWinCondition() && !gameMap.checkLoseCondition()) {
-            System.out.print(
-                    "➡️ Enter move (W/A/S/D to move, Q to quit, ADD DRAGON to add a dragon, REVIEW COLLECTED DRAGONS to check collected dragons): ");
-            String input = scanner.nextLine().trim().toUpperCase();
-
-            if (input.equals("Q")) {
-                System.out.println("💀 Game Over! You quit the game.");
-                break;
-            } else if (input.equals("ADD DRAGON")) {
-                addDragonManually();
-                displayGameState();
-                continue;
-            } else if (input.equals("REVIEW COLLECTED DRAGONS")) {
-                List<Dragon> collectedDragons = gameMap.getTamer().getCollectedDragons();
-                if (collectedDragons.isEmpty()) {
-                    System.out.println("You have not collected any dragons yet.");
-                } else {
-                    System.out.println("=== Collected Dragons ===");
-                    System.out.println("Total Collected: " + collectedDragons.size());
-                    for (Dragon dragon : collectedDragons) {
-                        System.out.println(" - " + dragon.getType() +
-                                " | Power: " + dragon.getPower() +
-                                " | Position: (" + dragon.getPosX() + ", " + dragon.getPosY() + ")");
-                    }
-                }
-                continue;
-            }
-
-            handleMove(input);
-            checkInteractions();
-            displayGameState();
-
+            processPlayerInput();
             if (gameMap.checkWinCondition()) {
                 System.out.println("🎉 Congratulations! You have defeated the empire!");
             } else if (gameMap.checkLoseCondition()) {
@@ -64,6 +43,111 @@ public class GameApp {
         }
 
         scanner.close();
+    }
+
+    /**
+     * Initializes the game by asking the player to start a new game or load a saved
+     * one.
+     */
+    private void initializeGame() {
+        while (true) {
+            System.out.print("➡️ Enter (NEW to start new game, LOAD to load saved game, Q to quit): ");
+            String input = scanner.nextLine().trim().toUpperCase();
+
+            if (input.equals("NEW")) {
+                gameMap = new GameMap();
+                break;
+            } else if (input.equals("LOAD")) {
+                loadGame();
+                break;
+            } else if (input.equals("Q")) {
+                System.out.println("💀 Exiting game.");
+                System.exit(0);
+            } else {
+                System.out.println("❌ Invalid input! Choose NEW or LOAD.");
+            }
+        }
+    }
+
+    /**
+     * Processes the player's input during gameplay.
+     */
+    private void processPlayerInput() {
+        System.out.print(
+                "➡️ Enter move (W/A/S/D to move, Q to quit, SAVE to save game, ADD DRAGON to add a dragon, "
+                        + "REVIEW COLLECTED DRAGONS to check collected dragons): ");
+        String input = scanner.nextLine().trim().toUpperCase();
+
+        if (handleSpecialCommands(input)) {
+            return;
+        }
+
+        handleMove(input);
+        checkInteractions();
+        displayGameState();
+    }
+
+    /**
+     * Handles special commands that do not involve movement.
+     * Returns true if the input was a special command, false otherwise.
+     */
+    private boolean handleSpecialCommands(String input) {
+        switch (input) {
+            case "Q":
+                System.out.println("💀 Game Over! You quit the game.");
+                System.exit(0);
+                return true;
+            case "SAVE":
+                saveGame();
+                return true;
+            case "ADD DRAGON":
+                addDragonManually();
+                displayGameState();
+                return true;
+            case "REVIEW COLLECTED DRAGONS":
+                reviewCollectedDragons();
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private void saveGame() {
+        try {
+            jsonWriter.open();
+            jsonWriter.writeGameMap(gameMap);
+            jsonWriter.close();
+            System.out.println("💾 Game saved successfully!");
+        } catch (IOException e) {
+            System.out.println("❌ Error saving game.");
+        }
+    }
+
+    private void loadGame() {
+        try {
+            gameMap = jsonReader.readGameMap();
+            System.out.println("📂 Game loaded successfully!");
+        } catch (IOException e) {
+            System.out.println("❌ Error loading game. Starting a new game.");
+            gameMap = new GameMap();
+        }
+    }
+
+    private void reviewCollectedDragons() {
+        List<Dragon> collectedDragons = gameMap.getTamer().getCollectedDragons();
+        if (collectedDragons.isEmpty()) {
+            System.out.println("You have not collected any dragons yet.");
+        } else {
+            System.out.println("=== Collected Dragons ===");
+            System.out.println("Total Collected: " + collectedDragons.size());
+            for (Dragon dragon : collectedDragons) {
+                System.out.println(" - " + dragon.getType()
+                        +
+                        " | Power: " + dragon.getPower()
+                        +
+                        " | Position: (" + dragon.getPosX() + ", " + dragon.getPosY() + ")");
+            }
+        }
     }
 
     private void checkInteractions() {
@@ -96,7 +180,8 @@ public class GameApp {
     }
 
     private void handleMove(String input) {
-        int dx = 0, dy = 0;
+        int dx = 0;
+        int dy = 0;
 
         switch (input) {
             case "W":
@@ -126,7 +211,8 @@ public class GameApp {
         System.out.println("🐉 Collected Dragons: " + tamer.getCollectedDragons().size());
         System.out.println("💪 Total Power: " + tamer.getTotalPower());
         System.out.println("🏰 Empire Power: " + gameMap.getEmpire().getBattlePower());
-        System.out.println("🏰 Empire Location: (" + gameMap.getEmpire().getPosX() + ", " + gameMap.getEmpire().getPosY() + ")");
+        System.out.println(
+                "🏰 Empire Location: (" + gameMap.getEmpire().getPosX() + ", " + gameMap.getEmpire().getPosY() + ")");
 
         System.out.println("\n** 🐲 Dragons on the Map **");
         for (Dragon dragon : gameMap.getDragons()) {
@@ -143,22 +229,51 @@ public class GameApp {
     }
 
     private void addDragonManually() {
-        System.out.print("📝 Enter dragon type: ");
-        String type = scanner.nextLine().trim();
-
-        System.out.print("⚡ Enter dragon power (10-50): ");
-        int power;
-        try {
-            power = Integer.parseInt(scanner.nextLine().trim());
-            if (power < 10 || power > 50) {
-                System.out.println("❌ Invalid power! Power must be between 10 and 50.");
-                return;
-            }
-        } catch (NumberFormatException e) {
-            System.out.println("❌ Invalid input! Enter a number between 10 and 50.");
+        String type = getDragonType();
+        int power = getDragonPower();
+        if (power == -1) {
             return;
         }
 
+        Set<String> occupiedPositions = getOccupiedPositions();
+        Dragon newDragon = generateUniqueDragon(type, power, occupiedPositions);
+
+        gameMap.addDragon(newDragon);
+        System.out.printf("✅ Dragon added: %s (Power: %d) at (%d, %d)%n",
+                type, power, newDragon.getPosX(), newDragon.getPosY());
+    }
+
+    /**
+     * Prompts the user to enter a dragon type.
+     */
+    private String getDragonType() {
+        System.out.print("📝 Enter dragon type: ");
+        return scanner.nextLine().trim();
+    }
+
+    /**
+     * Prompts the user to enter dragon power and validates it.
+     * Returns the power if valid, or -1 if invalid.
+     */
+    private int getDragonPower() {
+        System.out.print("⚡ Enter dragon power (10-50): ");
+        try {
+            int power = Integer.parseInt(scanner.nextLine().trim());
+            if (power < 10 || power > 50) {
+                System.out.println("❌ Invalid power! Power must be between 10 and 50.");
+                return -1;
+            }
+            return power;
+        } catch (NumberFormatException e) {
+            System.out.println("❌ Invalid input! Enter a number between 10 and 50.");
+            return -1;
+        }
+    }
+
+    /**
+     * Collects all occupied positions by existing dragons and soldiers.
+     */
+    private Set<String> getOccupiedPositions() {
         Set<String> occupiedPositions = new HashSet<>();
         for (Dragon dragon : gameMap.getDragons()) {
             occupiedPositions.add(dragon.getPosX() + "," + dragon.getPosY());
@@ -166,14 +281,18 @@ public class GameApp {
         for (Soldier soldier : gameMap.getSoldiers()) {
             occupiedPositions.add(soldier.getPosX() + "," + soldier.getPosY());
         }
+        return occupiedPositions;
+    }
 
+    /**
+     * Generates a unique dragon that does not overlap with existing positions.
+     */
+    private Dragon generateUniqueDragon(String type, int power, Set<String> occupiedPositions) {
         Dragon newDragon;
         do {
             newDragon = new Dragon(type, power);
         } while (occupiedPositions.contains(newDragon.getPosX() + "," + newDragon.getPosY()));
-
-        gameMap.addDragon(newDragon);
-        System.out.println("✅ Dragon added: " + type + " (Power: " + power + ") at (" + newDragon.getPosX() + ", "
-                + newDragon.getPosY() + ")");
+        return newDragon;
     }
+
 }

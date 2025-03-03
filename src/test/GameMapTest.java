@@ -3,6 +3,8 @@ import model.DragonTamer;
 import model.Empire;
 import model.Dragon;
 import model.Soldier;
+
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -47,10 +49,10 @@ public class GameMapTest {
 
     @Test
     public void testCheckLoseConditionTrue() {
-        // 添加一个比 tamer 强的士兵
+
         Soldier strongSoldier = new Soldier();
         while (strongSoldier.getPower() <= tamer.getTotalPower()) {
-            strongSoldier = new Soldier(); // 确保士兵比骑士强
+            strongSoldier = new Soldier();
         }
 
         gameMap.addSoldier(strongSoldier);
@@ -93,4 +95,21 @@ public class GameMapTest {
     public void testGetEmpire() {
         assertNotNull(gameMap.getEmpire(), "Empire should not be null.");
     }
+
+    @Test
+    void testCheckWinConditionWrongPosition() {
+        tamer.moveTo(empire.getPosX() - 1, empire.getPosY());
+        tamer.summonDragon(new Dragon("Fire Dragon", 100));
+        assertFalse(gameMap.checkWinCondition());
+    }
+
+    @Test
+    void testToJson() {
+        JSONObject json = gameMap.toJson();
+        assertNotNull(json);
+        assertTrue(json.has("tamer"));
+        assertTrue(json.has("dragons"));
+        assertTrue(json.has("gameOver"));
+    }
+
 }
