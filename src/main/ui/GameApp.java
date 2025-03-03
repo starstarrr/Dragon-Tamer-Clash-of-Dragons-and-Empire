@@ -19,7 +19,7 @@ public class GameApp {
     private GameMap gameMap;
     private Scanner scanner;
     private JsonWriter jsonWriter;
-    private JsonReader jsonReader;
+    private JsonReader jsonReader;  
 
     public GameApp() {
         this.gameMap = new GameMap();
