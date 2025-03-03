@@ -37,7 +37,7 @@ public class JsonReaderTest extends JsonTest {
         } catch (IOException e) {
             fail("Couldn't read file");
         }
-    }
+    }  
 
     @Test
     public void testReaderForSoldier() {
