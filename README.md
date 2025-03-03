@@ -1,14 +1,14 @@
 # Dragon Tamer: Clash of Dragons and Empire
 
 ## A Mini Java Strategy Adventure Game
-The Dragon Tamer: Clash of Dragons and Empire is a strategy adventure game where the Dragon Tamer must summon and gather scattered dragons(each with unique battle power), while avoiding the patrolling soldiers(if encountered,competing for the total combat power of both the dragons and the soldiers).The ultimate goal is to collect enough dragon power and lead them to the other side of the space to launch a decisive attack and overthrow the empire.
+The Dragon Tamer: Clash of Dragons and Empire is a strategy adventure game where the Dragon Tamer must summon and gather scattered dragons(each with same battle power), while avoiding the patrolling soldiers(if encountered,competing for the total combat power of both the dragons and the soldiers).The ultimate goal is to collect enough dragon power and lead them to the other side of the space to launch a decisive attack and overthrow the empire.
 
 *Target Audience*:  
 This game is designed for players who enjoy simple adventure and strategy games.
 
 ### Key Features:
 - A brave dragon tamer as the main character
-- A space with multiple dragons(Each has unique battle power) are randomly scattered
+- A space with multiple dragons(Each has same battle power) are randomly scattered
 - Soldiers patrolling the area, posing threats to the tamer
 - Winning condition: gather dragons with sufficient collective battle power and successfully guide them to the other side of the space to attack and defeat the empire 
 
@@ -21,8 +21,8 @@ This game is designed for players who enjoy simple adventure and strategy games.
 2. **As a user, I want to be able to summon dragons scattered randomly in the space**  
    The user will need to move the dragon tamer to each dragon, summoning them as they progress through the game.
 
-3. **As a user, I want to encounter patrolling soldiers with varying battle power randomly placed on the map**
-   The game will display the position of each patrolling soldiers(with different battle power), who are randomly appeared. The user must avoid the soldiers while gathering dragons. If the dragon tamer encounter a soldier, her dragons' total battle power will be compared to the soldier’s.(if the dragon's battle power is lower, then the game will be lost)
+3. **As a user, I want to encounter patrolling soldiers with same battle power randomly placed on the map**
+   The game will display the position of each patrolling soldiers(with same battle power), who are randomly appeared. The user must avoid the soldiers while gathering dragons. If the dragon tamer encounter a soldier, her dragons' total battle power will be compared to the soldier’s.(if the dragon's battle power is lower, then the game will be lost)
 
 4. **As a user, I want to be able to add more dragons to the space**
    The user will be able to place additional dragons in the space, strategically increasing the dragon's total battle power.
