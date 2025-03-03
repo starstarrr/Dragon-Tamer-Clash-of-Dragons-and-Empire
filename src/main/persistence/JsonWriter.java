@@ -21,7 +21,7 @@ public class JsonWriter {
      * Modifies: this
      */
     public JsonWriter(String destination) {
-        
+        this.destination = destination;
     }
 
     /**
@@ -30,7 +30,7 @@ public class JsonWriter {
      * Modifies: this
      */
     public void open() throws FileNotFoundException {
-        
+        writer = new PrintWriter(destination);
     }
 
     /**
@@ -39,7 +39,8 @@ public class JsonWriter {
      * Modifies: this
      */
     public void writeTamer(DragonTamer tamer) {
-        
+        JSONObject json = dragonTamerToJson(tamer);
+        saveToFile(json.toString(INDENT_FACTOR));
     }
 
     /**
@@ -48,7 +49,8 @@ public class JsonWriter {
      * Modifies: this
      */
     public void writeDragon(Dragon dragon) {
-        
+        JSONObject json = dragonToJson(dragon);
+        saveToFile(json.toString(INDENT_FACTOR));
     }
 
     /**
@@ -57,7 +59,8 @@ public class JsonWriter {
      * Modifies: this
      */
     public void writeSoldier(Soldier soldier) {
-        
+        JSONObject json = soldierToJson(soldier);
+        saveToFile(json.toString(INDENT_FACTOR));
     }
 
     /**
@@ -66,7 +69,8 @@ public class JsonWriter {
      * Modifies: this
      */
     public void writeEmpire(Empire empire) {
-     
+        JSONObject json = empireToJson(empire);
+        saveToFile(json.toString(INDENT_FACTOR));
     }
 
     /**
@@ -75,7 +79,7 @@ public class JsonWriter {
      * Modifies: this
      */
     public void close() {
-        
+        writer.close();
     }
 
     /**
@@ -84,7 +88,7 @@ public class JsonWriter {
      * Modifies: this
      */
     private void saveToFile(String json) {
-        
+        writer.print(json);
     }
 
     /**
@@ -94,7 +98,11 @@ public class JsonWriter {
      */
     private JSONObject dragonToJson(Dragon dragon) {
         JSONObject json = new JSONObject();
-       
+        json.put("type", dragon.getType());
+        json.put("power", dragon.getPower());
+        json.put("posX", dragon.getPosX());
+        json.put("posY", dragon.getPosY());
+        json.put("summoned", dragon.isSummoned());
         return json;
     }
 
@@ -105,7 +113,9 @@ public class JsonWriter {
      */
     private JSONObject soldierToJson(Soldier soldier) {
         JSONObject json = new JSONObject();
-        
+        json.put("power", soldier.getPower());
+        json.put("posX", soldier.getPosX());
+        json.put("posY", soldier.getPosY());
         return json;
     }
 
@@ -116,7 +126,9 @@ public class JsonWriter {
      */
     private JSONObject empireToJson(Empire empire) {
         JSONObject json = new JSONObject();
-        
+        json.put("battlePower", empire.getBattlePower());
+        json.put("posX", empire.getPosX());
+        json.put("posY", empire.getPosY());
         return json;
     }
 
@@ -127,7 +139,10 @@ public class JsonWriter {
      */
     public void writeGameMap(GameMap gameMap) {
         JSONObject json = new JSONObject();
-      
+        json.put("tamer", dragonTamerToJson(gameMap.getTamer()));
+        json.put("dragons", dragonsToJson(gameMap.getDragons()));
+        json.put("soldiers", soldiersToJson(gameMap.getSoldiers()));
+        json.put("gameOver", gameMap.isGameOver());
         saveToFile(json.toString(INDENT_FACTOR));
     }
 
@@ -138,7 +153,15 @@ public class JsonWriter {
      */
     private JSONObject dragonTamerToJson(DragonTamer tamer) {
         JSONObject json = new JSONObject();
-       
+        json.put("posX", tamer.getPosX());
+        json.put("posY", tamer.getPosY());
+
+        JSONArray collectedDragonsArray = new JSONArray();
+        for (Dragon d : tamer.getCollectedDragons()) {
+            collectedDragonsArray.put(dragonToJson(d));
+        }
+        json.put("collectedDragons", collectedDragonsArray);
+
         return json;
     }
 
@@ -149,7 +172,9 @@ public class JsonWriter {
      */
     private JSONArray dragonsToJson(List<Dragon> dragons) {
         JSONArray jsonArray = new JSONArray();
-        
+        for (Dragon d : dragons) {
+            jsonArray.put(dragonToJson(d));
+        }
         return jsonArray;
     }
 
@@ -160,7 +185,9 @@ public class JsonWriter {
      */
     private JSONArray soldiersToJson(List<Soldier> soldiers) {
         JSONArray jsonArray = new JSONArray();
-        
+        for (Soldier s : soldiers) {
+            jsonArray.put(soldierToJson(s));
+        }
         return jsonArray;
     }
 }
