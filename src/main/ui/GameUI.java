@@ -479,7 +479,7 @@ public class GameUI extends JFrame {
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "❌ Error saving game.");
         }
-        this.requestFocusInWindow();
+        this.requestFocusInWindow(); 
     }
 
     /**
@@ -488,7 +488,7 @@ public class GameUI extends JFrame {
      * Modifies: gameMap
      * Effects: Restores the game state from a saved file.
      */
-    private void loadGame() {
+    private void loadGame() { 
         try {
             gameMap = jsonReader.readGameMap();
             JOptionPane.showMessageDialog(this, "📂 Game loaded successfully!");
