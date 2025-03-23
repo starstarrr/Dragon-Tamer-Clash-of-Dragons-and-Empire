@@ -430,7 +430,7 @@ public class GameUI extends JFrame {
      */
     private void removeDragon() {
         List<Dragon> dragons = gameMap.getDragons();
-        if (dragons.isEmpty()) {
+        if (dragons.isEmpty()) { 
             JOptionPane.showMessageDialog(this, "❌ No dragons to remove.");
             return;
         }
