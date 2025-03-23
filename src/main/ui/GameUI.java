@@ -31,8 +31,8 @@ public class GameUI extends JFrame {
      * Requires: None
      * Modifies: this
      * Effects: Initializes the game components and UI elements.
-     */
-    public GameUI() {
+     */  
+    public GameUI() {   
         super("Dragon Tamer Game");
         initializeGame();
         initializeUIComponents();

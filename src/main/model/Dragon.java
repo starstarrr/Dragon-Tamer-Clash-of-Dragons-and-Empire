@@ -83,10 +83,10 @@ public class Dragon implements Writable {
             dragons[i] = newDragon;
             dragonPositions.add(newDragon.getPosX() + "," + newDragon.getPosY());
         }
-        return dragons;
+        return dragons;  
     }
 
-    /**
+    /**  
      * Checks if the dragon has been summoned.
      * Effects: Returns whether the dragon is summoned.
      */
