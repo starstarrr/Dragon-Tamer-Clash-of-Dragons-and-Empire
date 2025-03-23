@@ -41,6 +41,36 @@ This game is designed for players who enjoy simple adventure and strategy games.
 
 9. **As a user, I want to be able to load a previously saved game state from a file**
    The user will be able to restore the game exactly to the saved point, ensuring no collected dragons, positions, or progress are lost when resuming play at a later time.
+
+## Instructions for End User
+- You can generate the first required action related to the user story "adding multiple Dragons to the Game Map" by clicking the "Add Dragon" button located at the top of the game window. Each click will add a new Dragon to a random unoccupied position on the game map. The new Dragon will appear on the game board, allowing you to collect it with the Tamer.
+
+- You can view the collected Dragons by clicking the "View Collected Dragons" button located at the top of the game window. Clicking this button will display a dialog listing all the Dragons that have been collected by the Tamer. This helps you keep track of your progress in the game.
+
+- You can generate the second required action related to the user story "removing Dragons from the Game Map" by clicking the "Remove Dragon" button located at the top of the game window. Each click will remove the most recently added Dragon from the game map, updating the game board accordingly.
+
+- You can view the remaining Dragons by clicking the "View Remaining Dragons" button located at the top of the game window. Clicking this button will display a dialog listing all the Dragons that have not yet been collected by the Tamer, allowing you to see which Dragons are still available to collect.
+
+- You can locate my visual component by observing the grid-based game board displayed at the center of the window. This board displays:
+
+The Tamer (T) with their current power.
+
+The Empire (E) with its battle power.
+
+Dragons (D) with their power level and position.
+
+Collected Dragons appear as "Collected".
+
+Soldiers (S) with their power level.
+
+- You can save the state of my application by clicking the "Save Game" button located at the top of the game window. This will save the current state of the game, including the positions of all game elements and collected dragons, to a JSON file named gameSave.json.
+
+- You can reload the state of my application by clicking the "Load Game" button located at the top of the game window. This will load the previously saved game state from the gameSave.json file, restoring all game elements to their saved positions.
+
+
+
+
+
    
 
 
