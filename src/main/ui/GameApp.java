@@ -11,16 +11,23 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * GameUI handles the console-based user interaction.
- * It initializes the game and manages user input.
+ * Class GameApp
+ * Handles the console-based user interaction.
+ * Initializes the game and manages user input.
  */
 public class GameApp {
     private static final String SAVE_FILE = "./data/gameSave.json";
     private GameMap gameMap;
     private Scanner scanner;
     private JsonWriter jsonWriter;
-    private JsonReader jsonReader;  
+    private JsonReader jsonReader;
 
+    /**
+     * Constructs a new GameApp.
+     * Requires: None
+     * Modifies: this
+     * Effects: Initializes the game map, scanner, json writer, and json reader.
+     */
     public GameApp() {
         this.gameMap = new GameMap();
         this.scanner = new Scanner(System.in);
@@ -28,6 +35,12 @@ public class GameApp {
         this.jsonReader = new JsonReader(SAVE_FILE);
     }
 
+    /**
+     * Starts the game loop.
+     * Requires: None
+     * Modifies: this
+     * Effects: Continuously processes player input until the game is won or lost.
+     */
     public void startGame() {
         System.out.println("🔥 Welcome to Dragon Tamer!");
         initializeGame();
@@ -46,8 +59,10 @@ public class GameApp {
     }
 
     /**
-     * Initializes the game by asking the player to start a new game or load a saved
-     * one.
+     * Initializes the game.
+     * Requires: None
+     * Modifies: gameMap
+     * Effects: Initializes a new game map or loads a saved game.
      */
     private void initializeGame() {
         while (true) {
@@ -70,7 +85,10 @@ public class GameApp {
     }
 
     /**
-     * Processes the player's input during gameplay.
+     * Processes player's input during the game.
+     * Requires: None
+     * Modifies: gameMap
+     * Effects: Processes movement commands, saves game, or adds new dragons.
      */
     private void processPlayerInput() {
         System.out.print(
@@ -88,8 +106,10 @@ public class GameApp {
     }
 
     /**
-     * Handles special commands that do not involve movement.
-     * Returns true if the input was a special command, false otherwise.
+     * Handles special game commands.
+     * Requires: None
+     * Modifies: gameMap
+     * Effects: Executes special commands like saving or adding dragons.
      */
     private boolean handleSpecialCommands(String input) {
         switch (input) {
@@ -112,6 +132,12 @@ public class GameApp {
         }
     }
 
+    /**
+     * Saves the game to a file.
+     * Requires: None
+     * Modifies: File system
+     * Effects: Writes the game state to a JSON file.
+     */
     private void saveGame() {
         try {
             jsonWriter.open();
@@ -123,6 +149,12 @@ public class GameApp {
         }
     }
 
+    /**
+     * Loads the game from a file.
+     * Requires: None
+     * Modifies: gameMap
+     * Effects: Reads the game state from a JSON file.
+     */
     private void loadGame() {
         try {
             gameMap = jsonReader.readGameMap();
@@ -131,8 +163,15 @@ public class GameApp {
             System.out.println("❌ Error loading game. Starting a new game.");
             gameMap = new GameMap();
         }
+
     }
 
+    /**
+     * Reviews collected dragons.
+     * Requires: None
+     * Modifies: None
+     * Effects: Displays a list of collected dragons.
+     */
     private void reviewCollectedDragons() {
         List<Dragon> collectedDragons = gameMap.getTamer().getCollectedDragons();
         if (collectedDragons.isEmpty()) {
@@ -150,6 +189,12 @@ public class GameApp {
         }
     }
 
+    /**
+     * Checks interactions with dragons and soldiers.
+     * Requires: None
+     * Modifies: gameMap
+     * Effects: Updates game state based on interactions.
+     */
     private void checkInteractions() {
         int tamerX = gameMap.getTamer().getPosX();
         int tamerY = gameMap.getTamer().getPosY();
@@ -179,6 +224,12 @@ public class GameApp {
         }
     }
 
+    /**
+     * Moves the tamer based on input.
+     * Requires: input is one of W, A, S, D.
+     * Modifies: gameMap
+     * Effects: Changes the position of the tamer.
+     */
     private void handleMove(String input) {
         int dx = 0;
         int dy = 0;
@@ -204,6 +255,12 @@ public class GameApp {
         gameMap.getTamer().move(dx, dy);
     }
 
+    /**
+     * Displays the current game state.
+     * Requires: None
+     * Modifies: None
+     * Effects: Prints the state of the game to the console.
+     */
     private void displayGameState() {
         DragonTamer tamer = gameMap.getTamer();
         System.out.println("\n=== 🗺️ Current Game State ===");
@@ -243,9 +300,6 @@ public class GameApp {
                 type, power, newDragon.getPosX(), newDragon.getPosY());
     }
 
-    /**
-     * Prompts the user to enter a dragon type.
-     */
     private String getDragonType() {
         System.out.print("📝 Enter dragon type: ");
         return scanner.nextLine().trim();
@@ -286,6 +340,11 @@ public class GameApp {
 
     /**
      * Generates a unique dragon that does not overlap with existing positions.
+     * Requires: occupiedPositions contains all currently occupied positions on the
+     * map.
+     * Modifies: gameMap
+     * Effects: Returns a new Dragon object with a unique position not found in
+     * occupiedPositions.
      */
     private Dragon generateUniqueDragon(String type, int power, Set<String> occupiedPositions) {
         Dragon newDragon;

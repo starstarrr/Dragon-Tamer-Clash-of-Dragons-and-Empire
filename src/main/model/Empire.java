@@ -32,7 +32,8 @@ public class Empire {
     /**
      * Determines if the player has won the game by comparing battle power.
      * Requires: totalDragonPower must be a non-negative integer.
-     * Effects: Returns true if the player's total dragon power exceeds the empire's power.
+     * Effects: Returns true if the player's total dragon power exceeds the empire's
+     * power.
      */
     public boolean isDefeated(int totalDragonPower) {
         return totalDragonPower > this.battlePower;
@@ -75,4 +76,15 @@ public class Empire {
         json.put("posY", EMPIRE_Y);
         return json;
     }
+
+    /**
+     * Constructs an Empire with the specified battle power.
+     * Requires: battlePower > 0
+     * Modifies: this
+     * Effects: Initializes an Empire object with the given battlePower value.
+     */
+    public Empire(int battlePower) {
+        this.battlePower = battlePower;
+    }
+
 }

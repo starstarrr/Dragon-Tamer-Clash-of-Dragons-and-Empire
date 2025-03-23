@@ -71,12 +71,15 @@ public class Dragon implements Writable {
     public static Dragon[] generateDragons() {
         Dragon[] dragons = new Dragon[TOTAL_DRAGONS];
         Set<String> dragonPositions = new HashSet<>();
+        dragonPositions.add("0,9");  
+        dragonPositions.add("9,0");  
+    
         for (int i = 0; i < TOTAL_DRAGONS; i++) {
             Dragon newDragon;
             do {
                 newDragon = new Dragon("Dragon" + (i + 1));
             } while (dragonPositions.contains(newDragon.getPosX() + "," + newDragon.getPosY()));
-
+    
             dragons[i] = newDragon;
             dragonPositions.add(newDragon.getPosX() + "," + newDragon.getPosY());
         }

@@ -31,8 +31,9 @@ public class GameMap implements Writable {
         this.soldiers = new ArrayList<>(List.of(Soldier.generateSoldiers()));
         this.dragons = new ArrayList<>(List.of(Dragon.generateDragons()));
         Dragon.setSoldierPositions(soldiers.toArray(new Soldier[0]));
-        this.empire = new Empire();
+        this.empire = new Empire(75);
         this.tamer = new DragonTamer(dragons);
+        this.tamer.setPosition(0, 9);
         this.gameOver = false;
     }
 
@@ -141,6 +142,11 @@ public class GameMap implements Writable {
 
     public void setSoldiers(List<Soldier> soldiers) {
         this.soldiers = new ArrayList<>(soldiers);
+    }
+
+    
+    public void setEmpire(Empire empire) {
+        this.empire = empire;
     }
 
 }

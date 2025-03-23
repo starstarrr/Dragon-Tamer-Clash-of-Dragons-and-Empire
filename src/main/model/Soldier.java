@@ -60,6 +60,9 @@ public class Soldier {
     public static Soldier[] generateSoldiers() {
         Soldier[] soldiers = new Soldier[TOTAL_SOLDIERS];
         Set<String> occupiedPositions = new HashSet<>();
+        occupiedPositions.add("0,9");
+        occupiedPositions.add("9,0"); // 避免和 Empire 重叠
+
         for (int i = 0; i < TOTAL_SOLDIERS; i++) {
             soldiers[i] = new Soldier();
             soldiers[i].setPosition(occupiedPositions);
@@ -97,6 +100,18 @@ public class Soldier {
      * Modifies: this.power
      */
     public void setPower(int power) {
+        this.power = power;
+    }
+
+    /**
+     * Constructs a Soldier with specified position and power.
+     * Requires: x, y are valid positions within the grid boundaries.
+     * Modifies: this
+     * Effects: Initializes a soldier with the given position and power.
+     */
+    public Soldier(int x, int y, int power) {
+        this.posX = x;
+        this.posY = y;
         this.power = power;
     }
 
