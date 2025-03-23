@@ -31,8 +31,8 @@ public class GameUI extends JFrame {
      * Requires: None
      * Modifies: this
      * Effects: Initializes the game components and UI elements.
-     */  
-    public GameUI() {   
+     */
+    public GameUI() {
         super("Dragon Tamer Game");
         initializeGame();
         initializeUIComponents();
@@ -93,18 +93,21 @@ public class GameUI extends JFrame {
         JButton addDragonButton = new JButton("Add Dragon");
         JButton removeDragonButton = new JButton("Remove Dragon");
         JButton viewCollectedButton = new JButton("View Collected Dragons");
+        JButton viewRemainingButton = new JButton("View Remaining Dragons");
         JButton saveButton = new JButton("Save Game");
         JButton loadButton = new JButton("Load Game");
 
         addDragonButton.addActionListener(e -> addDragon());
         removeDragonButton.addActionListener(e -> removeDragon());
         viewCollectedButton.addActionListener(e -> viewCollectedDragons());
+        viewRemainingButton.addActionListener(e -> viewRemainingDragons());
         saveButton.addActionListener(e -> saveGame());
         loadButton.addActionListener(e -> loadGame());
 
         buttonPanel.add(addDragonButton);
         buttonPanel.add(removeDragonButton);
         buttonPanel.add(viewCollectedButton);
+        buttonPanel.add(viewRemainingButton);
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
         add(buttonPanel, BorderLayout.NORTH);
@@ -131,7 +134,7 @@ public class GameUI extends JFrame {
      * Modifies: gameMap
      * Effects: Updates Tamer's position and checks for interactions.
      */
-    private void handleMovement(int keyCode) {   
+    private void handleMovement(int keyCode) {
         int dx = 0;
         int dy = 0;
         switch (keyCode) {
@@ -168,7 +171,7 @@ public class GameUI extends JFrame {
 
         checkDragonInteraction(tamerX, tamerY);
         checkSoldierInteraction(tamerX, tamerY);
-        checkEmpireInteraction(tamerX, tamerY); 
+        checkEmpireInteraction(tamerX, tamerY);
     }
 
     /**
@@ -177,16 +180,17 @@ public class GameUI extends JFrame {
      * Modifies: gameMap
      * Effects: Summons the dragon if the Tamer interacts with one.
      */
-    private void checkDragonInteraction(int tamerX, int tamerY) {
+    private boolean checkDragonInteraction(int tamerX, int tamerY) {
         for (Dragon dragon : gameMap.getDragons()) {
             if (!dragon.isSummoned() && dragon.getPosX() == tamerX && dragon.getPosY() == tamerY) {
                 gameMap.getTamer().summonDragon(dragon);
                 dragon.summon();
                 showDragonInfo(dragon);
                 updateDisplay();
-                return;
+                return true; // A dragon was collected
             }
         }
+        return false; // No dragon was collected
     }
 
     /**
@@ -285,7 +289,7 @@ public class GameUI extends JFrame {
                 JLabel cellLabel = createCellLabel();
                 boolean occupied = updateCellContent(col, row, cellLabel);
 
-                if (!occupied) {   
+                if (!occupied) {
                     cellLabel.setText("");
                 }
                 gamePanel.add(cellLabel);
@@ -407,7 +411,7 @@ public class GameUI extends JFrame {
     private void addDragon() {
         Random rand = new Random();
         int x;
-        int y; 
+        int y;
         do {
             x = rand.nextInt(GRID_SIZE);
             y = rand.nextInt(GRID_SIZE);
@@ -430,7 +434,7 @@ public class GameUI extends JFrame {
      */
     private void removeDragon() {
         List<Dragon> dragons = gameMap.getDragons();
-        if (dragons.isEmpty()) { 
+        if (dragons.isEmpty()) {
             JOptionPane.showMessageDialog(this, "❌ No dragons to remove.");
             return;
         }
@@ -447,7 +451,7 @@ public class GameUI extends JFrame {
      * Modifies: None
      * Effects: Shows a message dialog with details of collected dragons.
      */
-    private void viewCollectedDragons() {  
+    private void viewCollectedDragons() {
         List<Dragon> collected = gameMap.getTamer().getCollectedDragons();
         if (collected.isEmpty()) {
             JOptionPane.showMessageDialog(this, "❌ You haven't collected any dragons yet.");
@@ -479,7 +483,7 @@ public class GameUI extends JFrame {
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "❌ Error saving game.");
         }
-        this.requestFocusInWindow(); 
+        this.requestFocusInWindow();
     }
 
     /**
@@ -488,7 +492,7 @@ public class GameUI extends JFrame {
      * Modifies: gameMap
      * Effects: Restores the game state from a saved file.
      */
-    private void loadGame() { 
+    private void loadGame() {
         try {
             gameMap = jsonReader.readGameMap();
             JOptionPane.showMessageDialog(this, "📂 Game loaded successfully!");
@@ -522,9 +526,38 @@ public class GameUI extends JFrame {
             if (soldier.getPosX() == x && soldier.getPosY() == y) {
                 return false;
             }
-        }  
- 
+        }
+
         return true;
+    }
+
+    /**
+     * Displays the list of remaining dragons.
+     * Requires: None
+     * Modifies: None
+     * Effects: Shows a message dialog with details of all remaining dragons.
+     */
+    private void viewRemainingDragons() {
+        List<Dragon> remainingDragons = gameMap.getDragons();
+        StringBuilder sb = new StringBuilder("🐉 Remaining Dragons on the Map:\n");
+
+        boolean hasRemaining = false;
+        for (Dragon d : remainingDragons) {
+            if (!d.isSummoned()) {
+                hasRemaining = true;
+                sb.append("- ").append(d.getType())
+                        .append(" | Power: ").append(d.getPower())
+                        .append(" | Position: (").append(d.getPosX()).append(", ").append(d.getPosY()).append(")\n");
+            }
+        }
+
+        if (!hasRemaining) {
+            sb.append("No remaining dragons to collect.");
+        }
+
+        JOptionPane.showMessageDialog(this, sb.toString());
+        updateDisplay(); // Refresh the display to highlight the remaining dragons
+        this.requestFocusInWindow();
     }
 
     public static void main(String[] args) {
