@@ -168,7 +168,7 @@ public class GameUI extends JFrame {
 
         checkDragonInteraction(tamerX, tamerY);
         checkSoldierInteraction(tamerX, tamerY);
-        checkEmpireInteraction(tamerX, tamerY);
+        checkEmpireInteraction(tamerX, tamerY); 
     }
 
     /**
