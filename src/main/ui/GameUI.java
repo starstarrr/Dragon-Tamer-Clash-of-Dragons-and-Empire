@@ -522,8 +522,8 @@ public class GameUI extends JFrame {
             if (soldier.getPosX() == x && soldier.getPosY() == y) {
                 return false;
             }
-        }
-
+        }  
+ 
         return true;
     }
 
