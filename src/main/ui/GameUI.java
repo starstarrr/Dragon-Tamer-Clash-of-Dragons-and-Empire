@@ -131,7 +131,7 @@ public class GameUI extends JFrame {
      * Modifies: gameMap
      * Effects: Updates Tamer's position and checks for interactions.
      */
-    private void handleMovement(int keyCode) {
+    private void handleMovement(int keyCode) {   
         int dx = 0;
         int dy = 0;
         switch (keyCode) {
