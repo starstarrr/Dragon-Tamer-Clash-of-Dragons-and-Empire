@@ -447,7 +447,7 @@ public class GameUI extends JFrame {
      * Modifies: None
      * Effects: Shows a message dialog with details of collected dragons.
      */
-    private void viewCollectedDragons() {
+    private void viewCollectedDragons() {  
         List<Dragon> collected = gameMap.getTamer().getCollectedDragons();
         if (collected.isEmpty()) {
             JOptionPane.showMessageDialog(this, "❌ You haven't collected any dragons yet.");
