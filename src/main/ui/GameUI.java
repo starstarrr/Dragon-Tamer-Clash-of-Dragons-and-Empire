@@ -285,7 +285,7 @@ public class GameUI extends JFrame {
                 JLabel cellLabel = createCellLabel();
                 boolean occupied = updateCellContent(col, row, cellLabel);
 
-                if (!occupied) {
+                if (!occupied) {   
                     cellLabel.setText("");
                 }
                 gamePanel.add(cellLabel);
