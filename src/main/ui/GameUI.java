@@ -407,7 +407,7 @@ public class GameUI extends JFrame {
     private void addDragon() {
         Random rand = new Random();
         int x;
-        int y;
+        int y; 
         do {
             x = rand.nextInt(GRID_SIZE);
             y = rand.nextInt(GRID_SIZE);
