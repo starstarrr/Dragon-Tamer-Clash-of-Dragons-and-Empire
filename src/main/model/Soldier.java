@@ -61,7 +61,7 @@ public class Soldier {
         Soldier[] soldiers = new Soldier[TOTAL_SOLDIERS];
         Set<String> occupiedPositions = new HashSet<>();
         occupiedPositions.add("0,9");
-        occupiedPositions.add("9,0"); // 避免和 Empire 重叠
+        occupiedPositions.add("9,0"); 
 
         for (int i = 0; i < TOTAL_SOLDIERS; i++) {
             soldiers[i] = new Soldier();
