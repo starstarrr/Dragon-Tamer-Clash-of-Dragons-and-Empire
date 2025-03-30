@@ -83,6 +83,11 @@ Soldiers (S) with their power level.
 - - Dragon7 | Power: 30 | Position: (7, 3)
 - =================
 
+## Phase 4: Task 3
+- One area that could benefit from refactoring is the dependency between the UI and the model. Currently, the GameGUI class accesses the GameMap and other model classes directly, which creates tight coupling between the UI and the underlying logic. Introducing a controller layer between the UI and the model could decouple these components. The controller would handle user actions, interact with the model, and update the view. This would make the UI more modular and easier to test in isolation, as well as make the application more scalable for future enhancements.
+
+
+
 
 
 
