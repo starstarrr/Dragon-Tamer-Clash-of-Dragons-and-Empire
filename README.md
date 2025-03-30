@@ -74,7 +74,7 @@ Soldiers (S) with their power level.
 - Dragon8 on (2, 8) was removed from the game.
 - 🐉 Collected Dragons:
 - - Dragon5 | Power: 30 | Position: (3, 5)
-- - Dragon4 | Power: 30 | Position: (5, 0)
+- - Dragon4 | Power: 30 | Position: (5, 0)  
 - 🐉 Remaining Dragons on the Map:
 - - Dragon1 | Power: 30 | Position: (0, 5)
 - - Dragon2 | Power: 30 | Position: (4, 0)
