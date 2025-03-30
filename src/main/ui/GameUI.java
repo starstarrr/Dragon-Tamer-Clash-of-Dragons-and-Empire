@@ -41,6 +41,13 @@ public class GameUI extends JFrame {
 
         updateDisplay();
         setVisible(true);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                gameMap.printEventLog();
+                System.exit(0);
+            }
+        });
     }
 
     /**
@@ -439,7 +446,9 @@ public class GameUI extends JFrame {
             return;
         }
 
-        Dragon removedDragon = dragons.remove(dragons.size() - 1);
+        // 移除最后一个添加的龙
+        Dragon removedDragon = dragons.get(dragons.size() - 1);
+        gameMap.removeDragon(removedDragon); 
         JOptionPane.showMessageDialog(this, "❌ Removed Dragon: " + removedDragon.getType());
         updateDisplay();
         this.requestFocusInWindow();
@@ -556,9 +565,10 @@ public class GameUI extends JFrame {
         }
 
         JOptionPane.showMessageDialog(this, sb.toString());
-        updateDisplay(); // Refresh the display to highlight the remaining dragons
+        updateDisplay(); 
         this.requestFocusInWindow();
     }
+
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(GameUI::new);

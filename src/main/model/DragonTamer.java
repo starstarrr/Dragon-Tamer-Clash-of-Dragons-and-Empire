@@ -105,6 +105,25 @@ public class DragonTamer implements Writable {
      * Effects: Returns the list of collected dragons.
      */
     public List<Dragon> getCollectedDragons() {
+        StringBuilder logMessage = new StringBuilder("🐉 Collected Dragons:\n");
+
+        if (collectedDragons.isEmpty()) {
+            logMessage.append("No dragons have been collected yet.");
+        } else {
+            for (Dragon dragon : collectedDragons) {
+                logMessage.append(" - ")
+                        .append(dragon.getType())
+                        .append(" | Power: ")
+                        .append(dragon.getPower())
+                        .append(" | Position: (")
+                        .append(dragon.getPosX())
+                        .append(", ")
+                        .append(dragon.getPosY())
+                        .append(")\n");
+            }
+        }
+        EventLog.getInstance().logEvent(new Event(logMessage.toString().trim()));
+
         return collectedDragons;
     }
 
@@ -194,8 +213,5 @@ public class DragonTamer implements Writable {
 
         return json;
     }
-
-    
-
 
 }

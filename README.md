@@ -67,6 +67,22 @@ Soldiers (S) with their power level.
 
 - You can reload the state of my application by clicking the "Load Game" button located at the top of the game window. This will load the previously saved game state from the gameSave.json file, restoring all game elements to their saved positions.
 
+## Phase 4: Task 2
+- === Event Log ===
+- Dragon7 on (7, 3) was added to the game.
+- Dragon8 on (2, 8) was added to the game.
+- Dragon8 on (2, 8) was removed from the game.
+- 🐉 Collected Dragons:
+- - Dragon5 | Power: 30 | Position: (3, 5)
+- - Dragon4 | Power: 30 | Position: (5, 0)
+- 🐉 Remaining Dragons on the Map:
+- - Dragon1 | Power: 30 | Position: (0, 5)
+- - Dragon2 | Power: 30 | Position: (4, 0)
+- - Dragon3 | Power: 30 | Position: (8, 4)
+- - Dragon6 | Power: 30 | Position: (1, 5)
+- - Dragon7 | Power: 30 | Position: (7, 3)
+- =================
+
 
 
 
